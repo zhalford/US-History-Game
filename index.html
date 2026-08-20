@@ -274,6 +274,20 @@ body{
 .flash-ctrl button:hover{border-color:var(--gold); color:var(--gold-lt);}
 .flash-count{align-self:center; font-size:12px; font-weight:800; letter-spacing:.18em; color:#8FA0C6;}
 
+/* ---------- Music toggle ---------- */
+.music-btn{
+  position:fixed; right:16px; bottom:16px; z-index:60;
+  width:52px; height:52px; border-radius:50%; cursor:pointer;
+  background:var(--navy-mid); border:2px solid #3A4C7C; color:var(--parch);
+  font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.4); transition:all .15s ease;
+}
+.music-btn:hover{border-color:var(--gold); transform:translateY(-2px);}
+.music-btn.on{background:var(--red); border-color:var(--gold-lt);}
+.music-btn .note{display:inline-block;}
+.music-btn.on .note{animation:bob 1s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-3px) rotate(6deg);}}
+
 /* ---------- Fireworks & misc ---------- */
 #fx{position:fixed; inset:0; pointer-events:none; z-index:50;}
 .footer{
@@ -287,6 +301,9 @@ body{
 </head>
 <body>
 <canvas id="fx"></canvas>
+<button class="music-btn" id="musicBtn" aria-pressed="false" title="Play patriotic music" aria-label="Toggle patriotic music">
+  <span class="note">🎵</span>
+</button>
 <div class="wrap">
 
 <!-- ================= HOME ================= -->
@@ -294,7 +311,7 @@ body{
   <header class="masthead">
     <div class="mast-eyebrow">Faith Tutorial &nbsp;•&nbsp; Mrs. Halford's U.S. History</div>
     <h1 class="mast-title">Star-Spangled<br><em>Scholars</em></h1>
-    <p class="mast-sub">From Jamestown to Guadalupe Hidalgo — can you master the story of America?</p>
+    <p class="mast-sub">From Jamestown to Guadalupe Hidalgo — can you master the story of early America?</p>
     <div class="bunting" aria-hidden="true">
       <span></span><span></span><span class="g"></span><span></span><span></span>
     </div>
@@ -330,8 +347,7 @@ body{
   </div>
 
   <div class="footer">
-    <b>How to play:</b> pick an era (or all of them), then choose a game. Your goal is the top rank: <b>Signer of the Declaration</b>.<br>
-    Works on any computer, tablet, or phone — no internet required after opening.
+    <b>How to play:</b> pick an era (or all of them), then choose a game. Your goal is the top rank: <b>Signer of the Declaration</b>.
   </div>
 </section>
 
@@ -935,6 +951,83 @@ $("fFlip").addEventListener("click",flip);
 $("fNext").addEventListener("click",()=>{F.i=(F.i+1)%F.deck.length;renderFlash();});
 $("fPrev").addEventListener("click",()=>{F.i=(F.i-1+F.deck.length)%F.deck.length;renderFlash();});
 $("fShuffle").addEventListener("click",()=>{F.deck=shuffle(F.deck);F.i=0;renderFlash();});
+
+
+/* ============================================================ MUSIC
+   Fife-and-drum style chiptune of public-domain patriotic melodies,
+   synthesized with the Web Audio API — no audio files needed.
+   Notes are [midiPitch, beats]; pitch 0 = rest. */
+const TUNES=[
+ {name:"Yankee Doodle",bpm:112,beat:4,notes:[
+   [60,.5],[60,.5],[62,.5],[64,.5],[60,.5],[64,.5],[62,1],
+   [60,.5],[60,.5],[62,.5],[64,.5],[60,1],[59,1],
+   [60,.5],[60,.5],[62,.5],[64,.5],[65,.5],[64,.5],[62,.5],[60,.5],
+   [59,.5],[55,.5],[57,.5],[59,.5],[60,1],[60,1],[0,1]]},
+ {name:"My Country 'Tis of Thee",bpm:92,beat:3,notes:[
+   [60,1],[60,1],[62,1],[59,1.5],[60,.5],[62,1],
+   [64,1],[64,1],[65,1],[64,1.5],[62,.5],[60,1],
+   [62,1],[60,1],[59,1],[60,2.5],[0,.5]]},
+ {name:"The Star-Spangled Banner",bpm:88,beat:3,notes:[
+   [67,.75],[64,.25],[60,1],[64,1],[67,1],[72,2],
+   [76,.75],[74,.25],[72,1],[64,1],[66,1],[67,2],
+   [67,.5],[67,.5],[76,1.5],[74,.5],[72,1],[71,2],
+   [69,.75],[71,.25],[72,1],[72,1],[67,1],[64,1],[60,1],[0,1]]}
+];
+let AC=null,musicOn=false,musicNodes=[],musicTimer=null,tuneIdx=0;
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function playTune(t){
+  const master=AC.createGain();master.gain.value=.07;master.connect(AC.destination);
+  const start=AC.currentTime+.15,spb=60/t.bpm;
+  let at=start,beatCount=0;
+  for(const [m,b] of t.notes){
+    const dur=b*spb;
+    if(m>0){
+      /* fife: triangle lead + soft square an octave below */
+      for(const [type,oct,g] of [["triangle",0,1],["square",-12,.22]]){
+        const o=AC.createOscillator(),ga=AC.createGain();
+        o.type=type;o.frequency.value=mf(m+oct);
+        ga.gain.setValueAtTime(0,at);
+        ga.gain.linearRampToValueAtTime(g,at+.02);
+        ga.gain.setValueAtTime(g,at+dur*.7);
+        ga.gain.linearRampToValueAtTime(0,at+dur*.95);
+        o.connect(ga);ga.connect(master);
+        o.start(at);o.stop(at+dur);
+        musicNodes.push(o);
+      }
+    }
+    /* soft field-drum tap on downbeats */
+    if(Math.abs(beatCount%t.beat)<.01){
+      const buf=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+      const src=AC.createBufferSource(),fg=AC.createGain(),fl=AC.createBiquadFilter();
+      src.buffer=buf;fl.type="lowpass";fl.frequency.value=380;fg.gain.value=.5;
+      src.connect(fl);fl.connect(fg);fg.connect(master);
+      src.start(at);musicNodes.push(src);
+    }
+    at+=dur;beatCount+=b;
+  }
+  musicNodes.push(master);
+  const total=(at-start)+1.4; /* small breath between tunes */
+  musicTimer=setTimeout(()=>{if(musicOn){tuneIdx=(tuneIdx+1)%TUNES.length;cleanNodes();playTune(TUNES[tuneIdx]);}},total*1000);
+}
+function cleanNodes(){
+  for(const n of musicNodes){try{n.stop&&n.stop(0);}catch(e){}try{n.disconnect();}catch(e){}}
+  musicNodes=[];
+}
+$("musicBtn").addEventListener("click",()=>{
+  musicOn=!musicOn;
+  const b=$("musicBtn");
+  b.classList.toggle("on",musicOn);
+  b.setAttribute("aria-pressed",musicOn);
+  b.title=musicOn?"Mute music":"Play patriotic music";
+  if(musicOn){
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    AC.resume&&AC.resume();
+    playTune(TUNES[tuneIdx]);
+  }else{
+    clearTimeout(musicTimer);cleanNodes();
+  }
+});
 
 /* ============================================================ FIREWORKS */
 const fxC=$("fx"),fx=fxC.getContext("2d");let parts=[],fxRun=false;
