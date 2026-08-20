@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star-Spangled Scholars — Mrs. Halford's U.S. History Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A4E; --navy-deep:#111C38; --navy-mid:#24365F;
+  --parch:#F7F0DD; --parch-dk:#EFE4C8; --parch-line:#D9CBA4;
+  --red:#B22234; --red-dk:#8C1B29;
+  --gold:#D9A62E; --gold-lt:#F2C75C;
+  --ink:#243252; --ink-soft:#4A5878;
+  --green:#3E7A4E;
+  --disp:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --ui:'Public Sans', -apple-system, 'Segoe UI', Verdana, sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--ui); color:var(--parch); min-height:100vh;
+  background-color:var(--navy-deep);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(242,199,92,.06), transparent 34%),
+    radial-gradient(circle at 84% 78%, rgba(178,34,52,.10), transparent 40%),
+    radial-gradient(rgba(247,240,221,.055) 1px, transparent 1.6px),
+    radial-gradient(rgba(247,240,221,.035) 1px, transparent 1.6px);
+  background-size:auto,auto,110px 110px,70px 70px;
+  background-position:0 0,0 0,0 0,35px 55px;
+}
+.wrap{max-width:880px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center; padding:26px 8px 18px;}
+.mast-eyebrow{
+  font-size:12px; font-weight:700; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gold-lt); margin-bottom:10px;
+}
+.mast-title{
+  font-family:var(--disp); font-weight:900; line-height:1.02;
+  font-size:clamp(38px,7.5vw,64px); color:var(--parch);
+  text-shadow:0 3px 0 rgba(0,0,0,.35);
+}
+.mast-title .red{color:#E4923F;}
+.mast-title em{font-style:italic; color:var(--gold-lt);}
+.mast-sub{
+  margin-top:12px; font-size:14px; color:#B9C3DC; font-weight:600; letter-spacing:.04em;
+}
+.bunting{
+  display:flex; justify-content:center; gap:8px; margin:16px auto 0; max-width:420px;
+}
+.bunting span{
+  width:34px; height:8px; border-radius:99px;
+}
+.bunting span:nth-child(odd){background:var(--red);}
+.bunting span:nth-child(even){background:var(--parch);}
+.bunting span.g{background:var(--gold);}
+
+/* ---------- Era picker ---------- */
+.era-bar{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:22px 0 6px;
+}
+.era-label{
+  width:100%; text-align:center; font-size:11px; font-weight:800; letter-spacing:.28em;
+  text-transform:uppercase; color:#8FA0C6; margin-bottom:2px;
+}
+.era-btn{
+  font-family:var(--ui); font-weight:700; font-size:13px; letter-spacing:.03em;
+  padding:9px 16px; border-radius:99px; cursor:pointer;
+  background:transparent; color:#C8D1E6; border:1.5px solid #3A4C7C;
+  transition:all .15s ease;
+}
+.era-btn:hover{border-color:var(--gold); color:var(--gold-lt);}
+.era-btn.on{background:var(--gold); border-color:var(--gold); color:var(--navy-deep);}
+.era-btn:focus-visible, button:focus-visible{outline:3px solid var(--gold-lt); outline-offset:2px;}
+
+/* ---------- Mode cards ---------- */
+.modes{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px;}
+@media(max-width:720px){.modes{grid-template-columns:1fr;}}
+.mode-card{
+  text-align:left; cursor:pointer; border:none; border-radius:14px; padding:20px 20px 18px;
+  background:linear-gradient(172deg, var(--parch), var(--parch-dk));
+  color:var(--ink); box-shadow:0 6px 0 rgba(0,0,0,.3), inset 0 0 0 1px rgba(217,203,164,.9);
+  position:relative; overflow:hidden; transition:transform .12s ease, box-shadow .12s ease;
+}
+.mode-card:hover{transform:translateY(-3px); box-shadow:0 9px 0 rgba(0,0,0,.3), inset 0 0 0 1px var(--gold);}
+.mode-card:active{transform:translateY(1px); box-shadow:0 4px 0 rgba(0,0,0,.3);}
+.mode-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.mode-ic{font-size:30px; line-height:1;}
+.mode-name{
+  font-family:var(--disp); font-weight:800; font-size:23px; margin:10px 0 4px; color:var(--navy);
+}
+.mode-desc{font-size:13.5px; color:var(--ink-soft); line-height:1.45;}
+.mode-tag{
+  display:inline-block; margin-top:10px; font-size:10.5px; font-weight:800; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--red);
+}
+
+/* ---------- Screens ---------- */
+.screen{display:none; animation:fadein .3s ease;}
+.screen.show{display:block;}
+@keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 16px;}
+.back-btn{
+  font-family:var(--ui); font-weight:700; font-size:13px; color:#C8D1E6; background:transparent;
+  border:1.5px solid #3A4C7C; border-radius:99px; padding:8px 15px; cursor:pointer;
+}
+.back-btn:hover{border-color:var(--gold); color:var(--gold-lt);}
+.mode-title{
+  font-family:var(--disp); font-weight:800; font-size:clamp(22px,4.5vw,30px); color:var(--parch); text-align:center;
+}
+.pill{
+  font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold-lt); border:1.5px solid #3A4C7C; padding:7px 13px; border-radius:99px; white-space:nowrap;
+}
+
+/* ---------- Star ring ---------- */
+.ring-row{display:flex; align-items:center; justify-content:center; gap:26px; flex-wrap:wrap; margin:6px 0 16px;}
+.star-ring{position:relative; width:132px; height:132px; flex:0 0 auto;}
+.star-ring .st{
+  position:absolute; width:22px; height:22px; left:55px; top:55px;
+  color:#3A4C7C; transition:color .25s ease, transform .25s ease; text-align:center; font-size:19px; line-height:22px;
+}
+.star-ring .st.hit{color:var(--gold-lt); text-shadow:0 0 10px rgba(242,199,92,.7); transform:scale(1.28) var(--rot,rotate(0));}
+.star-ring .st.miss{color:var(--red);}
+.ring-core{
+  position:absolute; inset:34px; border-radius:50%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; background:rgba(247,240,221,.06);
+  border:1px solid rgba(247,240,221,.14);
+}
+.ring-num{font-family:var(--disp); font-weight:900; font-size:24px; color:var(--parch);}
+.ring-cap{font-size:9px; font-weight:800; letter-spacing:.2em; color:#8FA0C6; text-transform:uppercase;}
+.scoreboard{display:flex; gap:12px;}
+.score-box{
+  min-width:92px; text-align:center; background:rgba(247,240,221,.06);
+  border:1px solid rgba(247,240,221,.14); border-radius:12px; padding:10px 14px;
+}
+.score-box b{display:block; font-family:var(--disp); font-size:24px; font-weight:900; color:var(--parch);}
+.score-box span{font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#8FA0C6;}
+.streak-fire{color:var(--gold-lt);}
+
+/* ---------- Question card ---------- */
+.qcard{
+  background:linear-gradient(178deg, var(--parch), var(--parch-dk)); color:var(--ink);
+  border-radius:16px; padding:24px 24px 22px; box-shadow:0 8px 0 rgba(0,0,0,.3);
+  position:relative;
+}
+.qcard::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.q-eyebrow{
+  font-size:11px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+}
+.q-text{
+  font-family:var(--disp); font-weight:800; font-size:clamp(19px,3.6vw,24px); line-height:1.28; color:var(--navy);
+}
+.answers{display:grid; gap:10px; margin-top:18px;}
+.ans{
+  display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer;
+  background:#FFFDF6; border:1.5px solid var(--parch-line); border-radius:11px;
+  padding:13px 15px; font-family:var(--ui); font-size:15px; font-weight:600; color:var(--ink);
+  line-height:1.4; transition:border-color .12s, transform .12s, background .12s;
+}
+.ans:hover:not(:disabled){border-color:var(--navy); transform:translateX(3px);}
+.ans:disabled{cursor:default;}
+.ans .key{
+  flex:0 0 26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; background:var(--navy); color:var(--parch);
+}
+.ans.correct{background:#EAF4EA; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green);}
+.ans.correct .key{background:var(--green);}
+.ans.wrong{background:#F9E8E8; border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); animation:shake .3s;}
+.ans.wrong .key{background:var(--red);}
+.ans.dim{opacity:.55;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+/* ---------- History brief ---------- */
+.brief{
+  margin-top:16px; border-top:2px dashed var(--parch-line); padding-top:15px; display:none;
+}
+.brief.show{display:block; animation:fadein .25s ease;}
+.brief-verdict{font-family:var(--disp); font-weight:800; font-size:18px; margin-bottom:3px;}
+.brief-verdict.good{color:var(--green);} .brief-verdict.bad{color:var(--red);}
+.brief-head{
+  font-size:11px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-soft); margin:10px 0 8px;
+}
+.brief-grid{display:grid; gap:7px;}
+.bw{display:grid; grid-template-columns:64px 1fr; gap:10px; font-size:13.5px; line-height:1.45; color:var(--ink);}
+.bw b{color:var(--red); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding-top:2px;}
+.next-btn, .big-btn{
+  margin-top:16px; width:100%; cursor:pointer; border:none; border-radius:11px;
+  background:var(--navy); color:var(--parch); font-family:var(--ui); font-weight:800;
+  font-size:15px; letter-spacing:.06em; padding:14px; transition:background .12s, transform .12s;
+}
+.next-btn:hover, .big-btn:hover{background:var(--red); transform:translateY(-2px);}
+.big-btn.gold{background:var(--red);}
+.big-btn.gold:hover{background:var(--red-dk);}
+
+/* ---------- Results ---------- */
+.results{
+  text-align:center; background:linear-gradient(178deg, var(--parch), var(--parch-dk)); color:var(--ink);
+  border-radius:16px; padding:34px 24px 28px; box-shadow:0 8px 0 rgba(0,0,0,.3); position:relative; overflow:hidden;
+}
+.res-rank-eyebrow{font-size:11px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft);}
+.res-rank{
+  font-family:var(--disp); font-weight:900; font-size:clamp(28px,6vw,42px); color:var(--navy); margin:6px 0 2px;
+}
+.res-medal{font-size:44px; margin-bottom:6px;}
+.res-line{font-size:14.5px; color:var(--ink-soft); max-width:480px; margin:8px auto 0; line-height:1.5;}
+.res-stats{display:flex; justify-content:center; gap:24px; margin:18px 0 4px; flex-wrap:wrap;}
+.res-stat b{display:block; font-family:var(--disp); font-size:30px; font-weight:900; color:var(--red);}
+.res-stat span{font-size:10.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ---------- Matching ---------- */
+.match-board{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media(max-width:560px){.match-board{gap:8px;}}
+.match-col{display:grid; gap:9px; align-content:start;}
+.mcard{
+  cursor:pointer; text-align:left; border-radius:11px; padding:12px 13px; font-family:var(--ui);
+  font-weight:600; font-size:13.5px; line-height:1.38; transition:all .13s ease; border:1.5px solid transparent;
+}
+.mcard.term{
+  background:linear-gradient(172deg,var(--parch),var(--parch-dk)); color:var(--navy);
+  font-family:var(--disp); font-weight:800; font-size:15.5px; border-color:var(--parch-line);
+}
+.mcard.clue{background:rgba(247,240,221,.07); color:#DDE4F2; border-color:#3A4C7C;}
+.mcard:hover:not(:disabled){transform:translateY(-2px); border-color:var(--gold);}
+.mcard.sel{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold); transform:translateY(-2px);}
+.mcard.locked{opacity:.45; cursor:default; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green); transform:none;}
+.mcard.locked.term{background:#E7F0E7;}
+.mcard.no{animation:shake .3s; border-color:var(--red); box-shadow:0 0 0 2px var(--red);}
+
+/* ---------- Flashcards ---------- */
+.flash-zone{perspective:1200px; max-width:560px; margin:0 auto;}
+.flash{
+  position:relative; width:100%; min-height:330px; cursor:pointer; transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.3,.9,.35,1.05);
+}
+.flash.flipped{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:16px; padding:26px; display:flex; flex-direction:column;
+  box-shadow:0 8px 0 rgba(0,0,0,.3);
+}
+.flash-front{
+  background:linear-gradient(178deg,var(--parch),var(--parch-dk)); color:var(--navy);
+  align-items:center; justify-content:center; text-align:center;
+}
+.flash-front::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.flash-front .star{font-size:26px; color:var(--gold); margin-bottom:12px;}
+.flash-term{font-family:var(--disp); font-weight:900; font-size:clamp(26px,5.5vw,36px); line-height:1.1;}
+.flash-hint{margin-top:14px; font-size:11px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft);}
+.flash-back{
+  transform:rotateY(180deg); background:var(--navy-mid); color:var(--parch);
+  border:1px solid #3A4C7C; justify-content:center;
+}
+.flash-back .bw b{color:var(--gold-lt);}
+.flash-back .bw{color:#E4E9F5; grid-template-columns:60px 1fr; font-size:13px;}
+.flash-ctrl{display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;}
+.flash-ctrl button{
+  cursor:pointer; border-radius:99px; border:1.5px solid #3A4C7C; background:transparent;
+  color:#C8D1E6; font-family:var(--ui); font-weight:700; font-size:13.5px; padding:10px 18px;
+}
+.flash-ctrl button:hover{border-color:var(--gold); color:var(--gold-lt);}
+.flash-count{align-self:center; font-size:12px; font-weight:800; letter-spacing:.18em; color:#8FA0C6;}
+
+/* ---------- Fireworks & misc ---------- */
+#fx{position:fixed; inset:0; pointer-events:none; z-index:50;}
+.footer{
+  text-align:center; margin-top:34px; font-size:12px; color:#7686AC; line-height:1.7;
+}
+.footer b{color:#B9C3DC;}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen show">
+  <header class="masthead">
+    <div class="mast-eyebrow">Faith Tutorial &nbsp;•&nbsp; Mrs. Halford's U.S. History</div>
+    <h1 class="mast-title">Star-Spangled<br><em>Scholars</em></h1>
+    <p class="mast-sub">From Jamestown to Guadalupe Hidalgo — can you master the story of America?</p>
+    <div class="bunting" aria-hidden="true">
+      <span></span><span></span><span class="g"></span><span></span><span></span>
+    </div>
+  </header>
+
+  <div class="era-bar" id="eraBar">
+    <div class="era-label">Choose your era</div>
+    <button class="era-btn on" data-era="all">All Eras (41 terms)</button>
+    <button class="era-btn" data-era="1">Colonial America</button>
+    <button class="era-btn" data-era="2">Revolution &amp; Founding</button>
+    <button class="era-btn" data-era="3">The New Republic</button>
+  </div>
+
+  <div class="modes">
+    <button class="mode-card" data-mode="quiz">
+      <div class="mode-ic">🎯</div>
+      <div class="mode-name">Liberty Quiz</div>
+      <div class="mode-desc">Thirteen questions — one for every colony. Answer the Who, What, When, Where &amp; Why to light all 13 stars and earn your rank.</div>
+      <div class="mode-tag">Multiple Choice</div>
+    </button>
+    <button class="mode-card" data-mode="match">
+      <div class="mode-ic">🤝</div>
+      <div class="mode-name">Continental Match</div>
+      <div class="mode-desc">Pair each term with its description. Fewer misses, more stars — a perfect round earns the Franklin seal of approval.</div>
+      <div class="mode-tag">Matching</div>
+    </button>
+    <button class="mode-card" data-mode="study">
+      <div class="mode-ic">🗽</div>
+      <div class="mode-name">Minuteman Study Deck</div>
+      <div class="mode-desc">Flip through every term with its full Who / What / When / Where / Why brief. Perfect prep before you take the quiz.</div>
+      <div class="mode-tag">Flashcards</div>
+    </button>
+  </div>
+
+  <div class="footer">
+    <b>How to play:</b> pick an era (or all of them), then choose a game. Your goal is the top rank: <b>Signer of the Declaration</b>.<br>
+    Works on any computer, tablet, or phone — no internet required after opening.
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Liberty Quiz</div>
+    <div class="pill" id="quizEraPill">All Eras</div>
+  </div>
+
+  <div id="quizPlay">
+    <div class="ring-row">
+      <div class="star-ring" id="starRing" aria-hidden="true">
+        <div class="ring-core"><div class="ring-num" id="ringNum">1/13</div><div class="ring-cap">Stars</div></div>
+      </div>
+      <div class="scoreboard">
+        <div class="score-box"><b id="scoreVal">0</b><span>Score</span></div>
+        <div class="score-box"><b id="streakVal">0</b><span id="streakCap">Streak</span></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="q-eyebrow" id="qEyebrow">Question 1 of 13</div>
+      <div class="q-text" id="qText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="brief" id="brief">
+        <div class="brief-verdict" id="briefVerdict"></div>
+        <div class="brief-head" id="briefTermHead">★ History Brief</div>
+        <div class="brief-grid" id="briefGrid"></div>
+        <button class="next-btn" id="nextBtn">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quizDone" style="display:none;">
+    <div class="results">
+      <div class="res-medal" id="resMedal">🎖️</div>
+      <div class="res-rank-eyebrow">Your rank</div>
+      <div class="res-rank" id="resRank"></div>
+      <div class="res-line" id="resLine"></div>
+      <div class="res-stats">
+        <div class="res-stat"><b id="resCorrect">0</b><span>Correct</span></div>
+        <div class="res-stat"><b id="resScore">0</b><span>Score</span></div>
+        <div class="res-stat"><b id="resBest">0</b><span>Best streak</span></div>
+      </div>
+      <button class="big-btn gold" id="quizAgain">Play Again</button>
+      <button class="big-btn" data-home style="margin-top:10px;">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATCH ================= -->
+<section id="match" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Continental Match</div>
+    <div class="pill" id="matchPill">Misses: 0</div>
+  </div>
+  <div class="tl-note">Tap a <b>term</b>, then tap the <b>description</b> that goes with it. Match all six pairs!</div>
+  <div id="matchPlay" class="match-board">
+    <div class="match-col" id="matchTerms"></div>
+    <div class="match-col" id="matchClues"></div>
+  </div>
+  <div id="matchDone" style="display:none; margin-top:16px;">
+    <div class="results">
+      <div class="res-medal" id="mResMedal">⭐⭐⭐</div>
+      <div class="res-rank-eyebrow">Round complete</div>
+      <div class="res-rank" id="mResRank"></div>
+      <div class="res-line" id="mResLine"></div>
+      <button class="big-btn gold" id="matchAgain">New Round</button>
+      <button class="big-btn" data-home style="margin-top:10px;">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= STUDY ================= -->
+<section id="study" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Minuteman Study Deck</div>
+    <div class="pill" id="studyPill">1 / 41</div>
+  </div>
+  <div class="flash-zone">
+    <div class="flash" id="flash" role="button" tabindex="0" aria-label="Flashcard — press Enter or tap to flip">
+      <div class="flash-face flash-front">
+        <div class="star">★ ★ ★</div>
+        <div class="flash-term" id="flashTerm"></div>
+        <div class="flash-hint">Tap card to reveal the 5 W's</div>
+      </div>
+      <div class="flash-face flash-back">
+        <div class="brief-grid" id="flashBack"></div>
+      </div>
+    </div>
+    <div class="flash-ctrl">
+      <button id="fPrev">← Previous</button>
+      <button id="fFlip">Flip Card</button>
+      <button id="fShuffle">🔀 Shuffle</button>
+      <button id="fNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+/* ============================================================
+   DATA — 41 terms. c: p=person, e=event, d=document/law, m=movement
+   era: 1 Colonial, 2 Revolution & Founding, 3 New Republic
+   y: timeline year (null = not used in Timeline Trek)
+   ============================================================ */
+const DATA=[
+{t:"Jamestown",c:"e",era:1,y:1607,ws:"1607",
+ who:"English settlers sent by the Virginia Company; Captain John Smith kept the colony alive.",
+ what:"The first permanent English settlement in North America",
+ when:"Founded in 1607.",
+ where:"On the James River in Virginia.",
+ why:"It began permanent English America; tobacco made it profitable and its House of Burgesses (1619) started representative government."},
+{t:"Plymouth Colony",c:"e",era:1,y:1621,ws:"1620",
+ who:"The Pilgrims — Separatists seeking religious freedom, led by governor William Bradford.",
+ what:"A colony founded by the Pilgrims after their voyage on the Mayflower",
+ when:"Founded in 1620.",
+ where:"On the coast of present-day Massachusetts.",
+ why:"It was founded for religious freedom and, with help from the Wampanoag, survived to shape New England's faith and culture."},
+{t:"Mayflower Compact",c:"d",era:1,y:1620,ws:"1620",
+ who:"The 41 male passengers aboard the Mayflower, including the Pilgrim leaders.",
+ what:"A written agreement to form a government and obey 'just and equal laws'",
+ when:"Signed in November 1620.",
+ where:"Aboard the Mayflower, anchored off Cape Cod.",
+ why:"It was an early experiment in self-government in America — rule by the consent of the governed."},
+{t:"Transatlantic Slave Trade",c:"m",era:1,y:1619,ws:"1500s–1800s",
+ who:"European traders who enslaved millions of Africans; the first Africans reached Virginia in 1619.",
+ what:"The forced shipment of enslaved Africans across the Atlantic to the Americas",
+ when:"From the 1500s into the 1800s; in Virginia beginning in 1619.",
+ where:"From West Africa across the Atlantic (the brutal 'Middle Passage') to the Americas.",
+ why:"It supplied forced labor for plantation economies and planted slavery deep in colonial America — a tragedy with lasting consequences."},
+{t:"Triangular Trade",c:"m",era:1,y:1650,ws:"1600s–1700s",
+ who:"Merchants of New England, Britain, West Africa, and the West Indies.",
+ what:"A three-legged Atlantic trade network exchanging goods, enslaved people, and raw materials",
+ when:"Flourished in the 1600s and 1700s.",
+ where:"Across the Atlantic — linking New England, Africa, and the West Indies.",
+ why:"It tied the colonial economy (rum, sugar, molasses) directly to the slave trade and made port cities wealthy."},
+{t:"Great Awakening",c:"m",era:1,y:1740,ws:"1730s–1740s",
+ who:"Revival preachers like Jonathan Edwards and George Whitefield, and huge colonial crowds.",
+ what:"A wave of emotional religious revivals that swept the American colonies",
+ when:"Peaked in the 1730s–1740s.",
+ where:"Throughout the American colonies, from New England to Georgia.",
+ why:"It made faith personal, challenged established churches, and gave the colonies a shared experience that helped unite them."},
+{t:"Enlightenment",c:"m",era:1,y:1690,ws:"1600s–1700s",
+ who:"Thinkers like John Locke in Europe and Benjamin Franklin in America.",
+ what:"An intellectual movement that prized reason, science, and natural rights",
+ when:"Spread during the 1600s and 1700s.",
+ where:"Began in Europe and crossed the Atlantic to the colonies.",
+ why:"Its ideas — natural rights, consent of the governed — became the foundation of the Declaration of Independence and the Constitution."},
+{t:"French & Indian War",c:"e",era:1,y:1754,ws:"1754–1763",
+ who:"Britain and its colonists versus France and its Native American allies.",
+ what:"The war that decided whether Britain or France would control North America",
+ when:"1754–1763, ending with the Treaty of Paris of 1763.",
+ where:"Frontier North America, beginning in the Ohio River Valley.",
+ why:"Britain won a huge empire but a huge debt — and its new taxes on the colonies lit the fuse of the American Revolution."},
+{t:"George Whitefield",c:"p",era:1,y:null,ws:"1730s–1740s",
+ who:"A traveling English evangelist with a booming voice — the celebrity preacher of the Great Awakening.",
+ what:"Preaching dramatic open-air sermons to crowds of thousands across the colonies",
+ when:"Toured America repeatedly in the 1730s and 1740s.",
+ where:"Up and down the American colonies, often preaching outdoors.",
+ why:"He spread the Great Awakening from colony to colony, making it the first truly shared 'American' experience."},
+{t:"Jonathan Edwards",c:"p",era:1,y:null,ws:"1730s–1740s",
+ who:"A brilliant New England pastor and theologian of the Great Awakening.",
+ what:"Preaching 'Sinners in the Hands of an Angry God' (1741) and sparking revival",
+ when:"Led revivals in the 1730s and 1740s.",
+ where:"Northampton, Massachusetts.",
+ why:"His vivid sermons helped ignite the Great Awakening and called colonists to personal conversion."},
+{t:"Ben Franklin",c:"p",era:2,y:null,ws:"1706–1790",
+ who:"A Philadelphia printer, scientist, inventor, and Founding Father — America's Enlightenment man.",
+ what:"Proving lightning is electricity, publishing Poor Richard's Almanack, and winning France as an ally",
+ when:"1706–1790; served the Revolution from 1776 onward.",
+ where:"Philadelphia — and Paris as America's diplomat.",
+ why:"He embodied Enlightenment ideals, helped edit the Declaration, secured the French alliance, and helped frame the Constitution."},
+{t:"George Washington",c:"p",era:2,y:null,ws:"1732–1799",
+ who:"A Virginia planter and soldier who became 'the Father of His Country.'",
+ what:"Commanding the Continental Army and serving as the first President (1789–1797)",
+ when:"1732–1799; president from 1789 to 1797.",
+ where:"Mount Vernon, Virginia; victory at Yorktown in 1781.",
+ why:"He held the army together to win independence, then set the precedents — including stepping down — that shaped the presidency."},
+{t:"Stamp Act",c:"d",era:2,y:1765,ws:"1765",
+ who:"Passed by the British Parliament; protested by colonists and the Sons of Liberty.",
+ what:"A direct British tax requiring stamped paper for documents, newspapers, even playing cards",
+ when:"Passed in 1765; repealed in 1766 after fierce protest.",
+ where:"Applied to all thirteen American colonies.",
+ why:"It sparked the rallying cry 'no taxation without representation' and united the colonies in organized resistance."},
+{t:"Sugar Act",c:"d",era:2,y:1764,ws:"1764",
+ who:"Prime Minister George Grenville and the British Parliament.",
+ what:"A British tax on sugar and molasses meant to raise revenue from the colonies",
+ when:"Passed in 1764.",
+ where:"Enforced in colonial ports, hitting New England merchants hardest.",
+ why:"It was Britain's first attempt to tax the colonies to pay French & Indian War debts — the first step toward revolution."},
+{t:"Boston Massacre",c:"e",era:2,y:1770,ws:"March 5, 1770",
+ who:"British soldiers and an angry colonial crowd; five colonists died, including Crispus Attucks.",
+ what:"A deadly clash where British troops fired into a crowd of colonists",
+ when:"March 5, 1770.",
+ where:"Outside the Custom House in Boston, Massachusetts.",
+ why:"Paul Revere's famous engraving turned it into powerful propaganda that inflamed anti-British feeling across the colonies."},
+{t:"Thomas Paine",c:"p",era:2,y:null,ws:"1776",
+ who:"A recent English immigrant with a fiery pen — the Revolution's great persuader.",
+ what:"Writing 'Common Sense' and 'The American Crisis' to rally support for independence",
+ when:"'Common Sense' appeared in January 1776.",
+ where:"Philadelphia, Pennsylvania.",
+ why:"His plain, powerful words convinced ordinary colonists that independence — not compromise with a king — was just common sense."},
+{t:"Treaty of Paris (1783)",c:"d",era:2,y:1783,ws:"1783",
+ who:"Negotiated for America by Benjamin Franklin, John Adams, and John Jay.",
+ what:"The peace treaty in which Britain recognized American independence",
+ when:"Signed in 1783.",
+ where:"Signed in Paris, France.",
+ why:"It officially ended the Revolutionary War and stretched the new nation's borders west to the Mississippi River."},
+{t:"Declaration of Independence",c:"d",era:2,y:1776,ws:"July 4, 1776",
+ who:"Drafted mainly by Thomas Jefferson; adopted by the Continental Congress.",
+ what:"The document announcing the colonies' break from Britain and their natural rights",
+ when:"Adopted July 4, 1776.",
+ where:"Independence Hall, Philadelphia.",
+ why:"It declared that 'all men are created equal' with rights to life, liberty, and the pursuit of happiness — America's founding promise."},
+{t:"Alexander Hamilton",c:"p",era:2,y:null,ws:"1757–1804",
+ who:"An immigrant from the Caribbean who became Washington's aide and first Treasury Secretary.",
+ what:"Building America's financial system and co-writing the Federalist Papers",
+ when:"1757–1804; Treasury Secretary from 1789 to 1795.",
+ where:"New York City; killed in a duel at Weehawken, New Jersey.",
+ why:"His national bank and debt plan put the new nation on firm financial footing — and his duel with Aaron Burr ended his life."},
+{t:"Shays' Rebellion",c:"e",era:2,y:1786,ws:"1786–1787",
+ who:"Debt-ridden Massachusetts farmers led by Revolutionary War veteran Daniel Shays.",
+ what:"An armed uprising of farmers protesting taxes, debts, and farm foreclosures",
+ when:"1786–1787.",
+ where:"Western Massachusetts, including an attack on the Springfield armory.",
+ why:"It exposed how weak the Articles of Confederation were and pushed leaders to write a stronger Constitution."},
+{t:"The Great Compromise",c:"d",era:2,y:1787,ws:"1787",
+ who:"Delegates at the Constitutional Convention; proposed by Roger Sherman of Connecticut.",
+ what:"The deal creating a two-house Congress — House by population, Senate with equal votes",
+ when:"Reached in the summer of 1787.",
+ where:"The Constitutional Convention in Philadelphia.",
+ why:"It settled the fight between large and small states and made agreement on the Constitution possible."},
+{t:"John Jay",c:"p",era:2,y:null,ws:"1745–1829",
+ who:"A New York statesman, diplomat, and co-author of the Federalist Papers.",
+ what:"Serving as the first Chief Justice and negotiating the Treaty of Paris and Jay's Treaty",
+ when:"1745–1829; Chief Justice from 1789 to 1795.",
+ where:"New York; negotiated abroad in Paris and London.",
+ why:"He helped win the peace, argued for the Constitution, and launched the federal court system."},
+{t:"Aaron Burr",c:"p",era:2,y:null,ws:"1756–1836",
+ who:"A talented, ambitious New York politician who became Jefferson's vice president.",
+ what:"Killing Alexander Hamilton in a duel and later facing a treason trial",
+ when:"1756–1836; the duel was fought in 1804.",
+ where:"New York politics; the duel at Weehawken, New Jersey.",
+ why:"His duel destroyed Hamilton and his own career — a warning about ambition and rivalry in the young republic."},
+{t:"Thomas Jefferson",c:"p",era:2,y:null,ws:"1743–1826",
+ who:"A Virginia planter, thinker, and author — the pen of the Revolution.",
+ what:"Writing the Declaration of Independence and making the Louisiana Purchase as 3rd president",
+ when:"1743–1826; president from 1801 to 1809.",
+ where:"Monticello, Virginia; the Louisiana Purchase doubled the nation in 1803.",
+ why:"His words defined American ideals, and his presidency pushed the nation westward."},
+{t:"Federalists",c:"m",era:2,y:null,ws:"1787–1790s",
+ who:"Supporters of the Constitution like Hamilton, Madison, and Jay.",
+ what:"The group that championed ratifying the Constitution and a strong national government",
+ when:"During the ratification fight of 1787–1788 and the 1790s.",
+ where:"Strongest in cities and commercial areas along the coast.",
+ why:"Their Federalist Papers persuaded states to ratify, giving America its Constitution and a stronger union."},
+{t:"Anti-Federalists",c:"m",era:2,y:null,ws:"1787–1788",
+ who:"Critics of the Constitution such as Patrick Henry and George Mason.",
+ what:"The group that opposed ratification, fearing a too-powerful central government",
+ when:"During the ratification debates of 1787–1788.",
+ where:"Strongest in rural areas and among small farmers.",
+ why:"Their demands gave America the Bill of Rights — ten amendments protecting individual liberty."},
+{t:"Andrew Jackson",c:"p",era:3,y:null,ws:"1767–1845",
+ who:"A rough-edged Tennessee general and politician — hero of the 'common man.'",
+ what:"Winning the Battle of New Orleans and serving as 7th president (1829–1837)",
+ when:"1767–1845; president from 1829 to 1837.",
+ where:"Tennessee (The Hermitage); triumph at New Orleans in 1815.",
+ why:"He expanded democracy for ordinary white men, battled the national bank, and signed the Indian Removal Act."},
+{t:"War of 1812",c:"e",era:3,y:1812,ws:"1812–1815",
+ who:"The United States against Great Britain, with Native nations drawn into the fight.",
+ what:"A second war with Britain over impressment of sailors, trade, and the frontier",
+ when:"1812–1815, ending with the Treaty of Ghent.",
+ where:"The U.S.–Canada border, Washington D.C. (burned in 1814), and New Orleans.",
+ why:"It boosted American pride and independence — and gave us 'The Star-Spangled Banner,' written at Fort McHenry."},
+{t:"John C. Calhoun",c:"p",era:3,y:null,ws:"1782–1850",
+ who:"A South Carolina statesman and vice president — the South's fiercest voice.",
+ what:"Championing states' rights and nullification against federal power",
+ when:"1782–1850; the Nullification Crisis peaked in 1832.",
+ where:"South Carolina and the halls of Congress.",
+ why:"His arguments that states could nullify federal laws deepened the sectional divide that led toward the Civil War."},
+{t:"The Monroe Doctrine",c:"d",era:3,y:1823,ws:"1823",
+ who:"President James Monroe, with Secretary of State John Quincy Adams.",
+ what:"A declaration warning European powers not to colonize the Americas",
+ when:"Announced in 1823.",
+ where:"Delivered in Monroe's message to Congress in Washington, D.C.",
+ why:"It became the cornerstone of U.S. foreign policy — the Western Hemisphere was closed to European empires."},
+{t:"Missouri Crisis/Compromise",c:"d",era:3,y:1820,ws:"1820",
+ who:"Congress, with Henry Clay ('the Great Compromiser') brokering the deal.",
+ what:"Missouri entered as a slave state, Maine as a free state, with slavery banned north of 36°30′",
+ when:"Passed in 1820.",
+ where:"Drew a line across the Louisiana Purchase territory.",
+ why:"It kept the balance between free and slave states — but only postponed the nation's great conflict over slavery."},
+{t:"Indian Removal Act",c:"d",era:3,y:1830,ws:"1830",
+ who:"Pushed and signed by President Andrew Jackson; resisted by the Cherokee and other nations.",
+ what:"A law forcing Native American nations east of the Mississippi to move west",
+ when:"Signed in 1830; the Trail of Tears followed in 1838–1839.",
+ where:"The Southeast — removal to 'Indian Territory' in present-day Oklahoma.",
+ why:"It led to the Trail of Tears, where thousands of Cherokee died — a grave injustice in American history."},
+{t:"Second Great Awakening",c:"m",era:3,y:1801,ws:"Early 1800s",
+ who:"Revival preachers like Charles Finney and huge camp-meeting crowds.",
+ what:"A new wave of religious revivals that swept the young nation",
+ when:"From the 1790s through the 1830s–40s.",
+ where:"Frontier camp meetings and New York's 'Burned-Over District.'",
+ why:"It fueled the great reform movements — abolition, temperance, education, and women's rights."},
+{t:"Ralph Waldo Emerson",c:"p",era:3,y:null,ws:"1803–1882",
+ who:"A Massachusetts essayist and lecturer — the leading Transcendentalist thinker.",
+ what:"Writing essays like 'Self-Reliance' and 'Nature' urging Americans to think for themselves",
+ when:"1803–1882; most influential in the 1830s–1840s.",
+ where:"Concord, Massachusetts.",
+ why:"He called for American individualism and originality — a declaration of independence for the American mind."},
+{t:"Women's Suffrage",c:"m",era:3,y:1848,ws:"Began 1848",
+ who:"Reformers like Elizabeth Cady Stanton and Lucretia Mott.",
+ what:"The movement demanding women's right to vote, launched at the Seneca Falls Convention",
+ when:"The Seneca Falls Convention met in 1848.",
+ where:"Seneca Falls, New York.",
+ why:"Its Declaration of Sentiments — 'all men and women are created equal' — began the long fight that won the vote in 1920."},
+{t:"Francis Cabot Lowell",c:"p",era:3,y:null,ws:"1775–1817",
+ who:"A Boston merchant who memorized British power-loom designs and brought them home.",
+ what:"Building the first American mill to turn raw cotton into finished cloth under one roof",
+ when:"1775–1817; his Waltham mill opened in 1814.",
+ where:"Waltham, Massachusetts — later the mill town of Lowell bore his name.",
+ why:"He launched the American factory system and a new industrial economy, famously employing young 'mill girls.'"},
+{t:"Factory System",c:"m",era:3,y:1814,ws:"Early 1800s",
+ who:"Industrialists like Francis Cabot Lowell and thousands of wage workers, many of them young women.",
+ what:"A way of making goods that gathered machines and workers together in large mills",
+ when:"Spread rapidly in the early 1800s.",
+ where:"First in New England textile towns like Waltham and Lowell.",
+ why:"It brought the Industrial Revolution to America, replacing home crafts with wage labor and mass production."},
+{t:"Henry Wadsworth Longfellow",c:"p",era:3,y:null,ws:"1807–1882",
+ who:"America's most beloved 19th-century poet.",
+ what:"Writing famous poems like 'Paul Revere's Ride' and 'The Song of Hiawatha'",
+ when:"1807–1882.",
+ where:"Born in Maine; taught and wrote in Cambridge, Massachusetts.",
+ why:"His poems turned American history into legend and gave the young nation a literature of its own."},
+{t:"Mexican-American War",c:"e",era:3,y:1846,ws:"1846–1848",
+ who:"The United States under President James K. Polk against Mexico.",
+ what:"A war sparked by the annexation of Texas and a border dispute",
+ when:"1846–1848.",
+ where:"Fought in Texas, northern Mexico, and California.",
+ why:"Driven by Manifest Destiny, it won the U.S. a vast southwestern territory — and reopened the fight over slavery's expansion."},
+{t:"Davy Crockett",c:"p",era:3,y:null,ws:"1786–1836",
+ who:"A Tennessee frontiersman, storyteller, and congressman — 'King of the Wild Frontier.'",
+ what:"Frontier fame, service in Congress, and dying a hero's death at the Alamo",
+ when:"1786–1836; the Alamo fell in March 1836.",
+ where:"Tennessee, then the Alamo in San Antonio, Texas.",
+ why:"He became a legend of the American frontier and a symbol of Texas's fight for independence."},
+{t:"Treaty of Guadalupe Hidalgo",c:"d",era:3,y:1848,ws:"1848",
+ who:"Negotiators for the United States and Mexico.",
+ what:"The treaty ending the Mexican-American War, giving the U.S. the Mexican Cession",
+ when:"Signed in 1848.",
+ where:"Signed at Guadalupe Hidalgo, near Mexico City.",
+ why:"For $15 million, the U.S. gained California and the Southwest and set the Rio Grande border — completing the continental map."}
+];
+
+/* ============================================================ HELPERS */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let ERA="all";
+const pool=()=>ERA==="all"?DATA.slice():DATA.filter(d=>d.era===+ERA);
+const eraName=()=>({all:"All Eras","1":"Colonial America","2":"Revolution & Founding","3":"The New Republic"})[ERA];
+function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");window.scrollTo({top:0});}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>screen("home")));
+document.querySelectorAll(".era-btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".era-btn").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");ERA=b.dataset.era;
+}));
+document.querySelectorAll(".mode-card").forEach(b=>b.addEventListener("click",()=>{
+  const m=b.dataset.mode;
+  if(m==="quiz")startQuiz();
+  if(m==="match")startMatch();
+  if(m==="study")startStudy();
+}));
+function briefHTML(e){
+  return `<div class="bw"><b>Who</b><span>${e.who}</span></div>
+  <div class="bw"><b>What</b><span>${e.what}.</span></div>
+  <div class="bw"><b>When</b><span>${e.when}</span></div>
+  <div class="bw"><b>Where</b><span>${e.where}</span></div>
+  <div class="bw"><b>Why</b><span>${e.why}</span></div>`;
+}
+function distinct(list,key,correct,n){
+  const seen=new Set([correct[key]]);const out=[];
+  for(const e of shuffle(list.slice())){
+    if(e===correct||seen.has(e[key]))continue;
+    seen.add(e[key]);out.push(e[key]);
+    if(out.length===n)break;
+  }
+  return out;
+}
+/* Wrong answers must sound like real alternatives: draw from the SAME category
+   (person/event/document/movement) first, widening to person-vs-not only if needed. */
+function pickWrong(e,key){
+  const same=DATA.filter(d=>d.c===e.c);
+  let w=distinct(same,key,e,3);
+  if(w.length<3){
+    const wide=e.c==="p"?same:DATA.filter(d=>d.c!=="p");
+    for(const v of distinct(wide,key,e,6)){
+      if(!w.includes(v)&&v!==e[key]){w.push(v);if(w.length===3)break;}
+    }
+  }
+  return w;
+}
+
+/* ============================================================ STAR RING */
+function buildRing(){
+  const ring=$("starRing");
+  ring.querySelectorAll(".st").forEach(s=>s.remove());
+  for(let i=0;i<13;i++){
+    const s=document.createElement("div");s.className="st";s.textContent="★";
+    const ang=(-90+i*(360/13))*Math.PI/180,r=55;
+    s.style.transform=`translate(${Math.cos(ang)*r}px, ${Math.sin(ang)*r}px)`;
+    s.style.setProperty("--rot","rotate(0deg)");
+    ring.appendChild(s);
+  }
+}
+function lightStar(i,ok){
+  const stars=$("starRing").querySelectorAll(".st");
+  if(stars[i])stars[i].classList.add(ok?"hit":"miss");
+}
+
+/* ============================================================ QUIZ */
+let Q={qs:[],i:0,score:0,streak:0,best:0,correct:0};
+function makeQuestions(){
+  const p=pool(),persons=DATA.filter(d=>d.c==="p"),qs=[];
+  const combos=[];
+  for(const e of p){
+    const opts=e.c==="p"?["whoid","when","where","why","what"]:["what","when","where","why"];
+    for(const type of opts)combos.push([e,type]);
+  }
+  shuffle(combos);
+  const cap=Math.max(1,Math.ceil(13/p.length)),perEntry={};
+  for(const [e,type] of combos){
+    if((perEntry[e.t]||0)>=cap)continue;
+    const q=buildQ(e,type,persons);
+    if(q){q.answers=shuffle(q.answers);qs.push(q);perEntry[e.t]=(perEntry[e.t]||0)+1;}
+    if(qs.length===13)break;
+  }
+  return qs;
+}
+function buildQ(e,type,persons){
+    const THE_TERMS=new Set(["Mayflower Compact","Transatlantic Slave Trade","Triangular Trade","Great Awakening","Enlightenment","French & Indian War","Stamp Act","Sugar Act","Boston Massacre","Treaty of Paris (1783)","Declaration of Independence","War of 1812","Missouri Crisis/Compromise","Indian Removal Act","Second Great Awakening","Factory System","Mexican-American War","Treaty of Guadalupe Hidalgo","Federalists","Anti-Federalists"]);
+    const at=e.c==="p"?e.t:(e.t.startsWith("The ")?"the "+e.t.slice(4):(THE_TERMS.has(e.t)?"the "+e.t:e.t));
+    let q=null;
+    if(type==="whoid"){
+      const wrong=distinct(persons,"t",e,3);
+      if(wrong.length===3)q={e,prompt:`Who was this? — ${e.who}`,tag:"WHO?",answers:wrong.concat(e.t),correct:e.t,hideTerm:true};
+    }else if(type==="what"){
+      const wrong=pickWrong(e,"what");
+      if(wrong.length===3)q={e,prompt:e.c==="p"?`What is ${e.t} best known for?`:`In a sentence — what was “${e.t}”?`,tag:"WHAT?",answers:wrong.concat(e.what),correct:e.what};
+    }else if(type==="when"){
+      const wrong=pickWrong(e,"ws");
+      if(wrong.length===3)q={e,prompt:e.c==="p"?`When did ${e.t} live and make history?`:`When are we? Place “${e.t}” in time.`,tag:"WHEN?",answers:wrong.concat(e.ws),correct:e.ws};
+    }else if(type==="where"){
+      const wrong=pickWrong(e,"where");
+      if(wrong.length===3)q={e,prompt:`Where does the story of ${at} take place?`,tag:"WHERE?",answers:wrong.concat(e.where),correct:e.where};
+    }else{
+      const wrong=pickWrong(e,"why");
+      if(wrong.length===3)q={e,prompt:`Why ${e.t.endsWith("s")&&THE_TERMS.has(e.t)?"do":"does"} ${at} matter in American history?`,tag:"WHY?",answers:wrong.concat(e.why),correct:e.why};
+    }
+    return q;
+}
+function startQuiz(){
+  Q={qs:makeQuestions(),i:0,score:0,streak:0,best:0,correct:0};
+  buildRing();
+  $("quizEraPill").textContent=eraName();
+  $("quizPlay").style.display="";$("quizDone").style.display="none";
+  screen("quiz");renderQ();
+}
+function renderQ(){
+  const q=Q.qs[Q.i];
+  $("ringNum").textContent=`${Q.i+1}/13`;
+  $("qEyebrow").textContent=`${q.tag}  •  Question ${Q.i+1} of 13`;
+  $("qText").textContent=q.prompt;
+  $("scoreVal").textContent=Q.score;
+  $("streakVal").textContent=Q.streak;
+  $("streakCap").innerHTML=Q.streak>=3?`<span class="streak-fire">🔥 Streak</span>`:"Streak";
+  $("brief").classList.remove("show");
+  const box=$("answers");box.innerHTML="";
+  const keys=["A","B","C","D"];
+  q.answers.forEach((a,idx)=>{
+    const b=document.createElement("button");b.className="ans";
+    b.innerHTML=`<span class="key">${keys[idx]}</span><span>${a}</span>`;
+    b.addEventListener("click",()=>answer(b,a===q.correct));
+    box.appendChild(b);
+  });
+}
+function answer(btn,ok){
+  const q=Q.qs[Q.i];
+  document.querySelectorAll("#answers .ans").forEach(b=>{
+    b.disabled=true;
+    const txt=b.querySelectorAll("span")[1].textContent;
+    if(txt===q.correct)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  lightStar(Q.i,ok);
+  if(ok){
+    Q.correct++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);
+    Q.score+=100+Math.min(Q.streak-1,4)*25;
+  }else Q.streak=0;
+  $("scoreVal").textContent=Q.score;
+  $("streakVal").textContent=Q.streak;
+  $("streakCap").innerHTML=Q.streak>=3?`<span class="streak-fire">🔥 Streak</span>`:"Streak";
+  $("briefVerdict").textContent=ok?(Q.streak>=3?`Correct — you're on fire! 🔥`:"Correct! ⭐"):"Not quite — study the brief below:";
+  $("briefVerdict").className="brief-verdict "+(ok?"good":"bad");
+  $("briefTermHead").textContent=`★ History Brief: ${q.e.t}`;
+  $("briefGrid").innerHTML=briefHTML(q.e);
+  $("nextBtn").textContent=Q.i===Q.qs.length-1?"See My Rank →":"Next Question →";
+  $("brief").classList.add("show");
+  $("nextBtn").focus();
+}
+$("nextBtn").addEventListener("click",()=>{
+  Q.i++;
+  if(Q.i<Q.qs.length)renderQ();else finishQuiz();
+});
+const RANKS=[
+ [100,"🖋️","Signer of the Declaration","A perfect 13 for 13 — put your John Hancock right next to John Hancock's. Mrs. Halford salutes you!"],
+ [85,"🎩","Founding Father / Mother","Outstanding! You could hold your own at the Constitutional Convention."],
+ [70,"🇺🇸","True Patriot","Strong work! A little more study and you'll be signing the Declaration."],
+ [50,"🥁","Minuteman","You answered the call — now drill those 5 W's and march back for a higher rank."],
+ [0,"📜","Colonial Apprentice","Every founder started somewhere! Flip through the Study Deck, then try again."]
+];
+function finishQuiz(){
+  const pct=Math.round(Q.correct/13*100);
+  const r=RANKS.find(r=>pct>=r[0]);
+  $("resMedal").textContent=r[1];$("resRank").textContent=r[2];$("resLine").textContent=r[3];
+  $("resCorrect").textContent=`${Q.correct}/13`;
+  $("resScore").textContent=Q.score;$("resBest").textContent=Q.best;
+  $("quizPlay").style.display="none";$("quizDone").style.display="";
+  if(pct>=70)fireworks(pct===100?5:3);
+}
+$("quizAgain").addEventListener("click",startQuiz);
+
+/* ============================================================ MATCH */
+let M={sel:null,miss:0,left:0};
+function startMatch(){
+  const six=shuffle(pool().slice()).slice(0,6);
+  M={sel:null,miss:0,left:6};
+  $("matchPill").textContent="Misses: 0";
+  $("matchPlay").style.display="";$("matchDone").style.display="none";
+  const T=$("matchTerms"),C=$("matchClues");T.innerHTML="";C.innerHTML="";
+  shuffle(six.slice()).forEach(e=>{
+    const b=document.createElement("button");b.className="mcard term";b.textContent=e.t;b.dataset.t=e.t;
+    b.addEventListener("click",()=>pickTerm(b));T.appendChild(b);
+  });
+  shuffle(six.slice()).forEach(e=>{
+    const b=document.createElement("button");b.className="mcard clue";b.textContent=e.what+".";b.dataset.t=e.t;
+    b.addEventListener("click",()=>pickClue(b));C.appendChild(b);
+  });
+  screen("match");
+}
+function pickTerm(b){
+  if(b.classList.contains("locked"))return;
+  document.querySelectorAll("#matchTerms .mcard").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");M.sel=b;
+}
+function pickClue(b){
+  if(b.classList.contains("locked")||!M.sel)return;
+  if(b.dataset.t===M.sel.dataset.t){
+    b.classList.add("locked");M.sel.classList.add("locked");M.sel.classList.remove("sel");
+    M.sel=null;M.left--;
+    if(M.left===0)finishMatch();
+  }else{
+    M.miss++;$("matchPill").textContent=`Misses: ${M.miss}`;
+    b.classList.add("no");setTimeout(()=>b.classList.remove("no"),350);
+  }
+}
+function finishMatch(){
+  let stars,rank,line;
+  if(M.miss===0){stars="⭐⭐⭐";rank="Franklin's Finest";line="A perfect round — not a single miss. Ben himself would print the good news!";fireworks(3);}
+  else if(M.miss<=2){stars="⭐⭐";rank="Sharp-Eyed Patriot";line=`Only ${M.miss} miss${M.miss>1?"es":""} — excellent matching. One more round for perfection?`;}
+  else if(M.miss<=4){stars="⭐";rank="Steady Minuteman";line=`${M.miss} misses — solid effort. Review the Study Deck and those pairs will stick.`;}
+  else{stars="🥁";rank="Colonial Apprentice";line=`${M.miss} misses — this round was tough! Flip through the flashcards and march back in.`;}
+  $("mResMedal").textContent=stars;$("mResRank").textContent=rank;$("mResLine").textContent=line;
+  setTimeout(()=>{$("matchPlay").style.display="none";$("matchDone").style.display="";window.scrollTo({top:0});},550);
+}
+$("matchAgain").addEventListener("click",startMatch);
+
+/* ============================================================ STUDY */
+let F={deck:[],i:0};
+function startStudy(){
+  F={deck:shuffle(pool().slice()),i:0};
+  screen("study");renderFlash();
+}
+function renderFlash(){
+  const e=F.deck[F.i];
+  $("flash").classList.remove("flipped");
+  $("flashTerm").textContent=e.t;
+  $("flashBack").innerHTML=briefHTML(e);
+  $("studyPill").textContent=`${F.i+1} / ${F.deck.length} • ${eraName()}`;
+}
+const flip=()=>$("flash").classList.toggle("flipped");
+$("flash").addEventListener("click",flip);
+$("flash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("fFlip").addEventListener("click",flip);
+$("fNext").addEventListener("click",()=>{F.i=(F.i+1)%F.deck.length;renderFlash();});
+$("fPrev").addEventListener("click",()=>{F.i=(F.i-1+F.deck.length)%F.deck.length;renderFlash();});
+$("fShuffle").addEventListener("click",()=>{F.deck=shuffle(F.deck);F.i=0;renderFlash();});
+
+/* ============================================================ FIREWORKS */
+const fxC=$("fx"),fx=fxC.getContext("2d");let parts=[],fxRun=false;
+function sizeFx(){fxC.width=innerWidth;fxC.height=innerHeight;}
+addEventListener("resize",sizeFx);sizeFx();
+const FXCOLORS=["#F2C75C","#E4923F","#D9A62E","#F7F0DD","#C94A5A","#7C9BE8"];
+function burst(x,y){
+  for(let i=0;i<42;i++){
+    const a=Math.random()*Math.PI*2,v=2+Math.random()*3.4;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60+Math.random()*30,c:FXCOLORS[i%FXCOLORS.length]});
+  }
+}
+function fireworks(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<n;i++){
+    setTimeout(()=>burst(fxC.width*(0.2+Math.random()*0.6),fxC.height*(0.15+Math.random()*0.4)),i*380);
+  }
+  if(!fxRun){fxRun=true;tickFx();}
+}
+function tickFx(){
+  fx.clearRect(0,0,fxC.width,fxC.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.life--;
+    fx.globalAlpha=Math.max(p.life/90,0);
+    fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2.4,0,7);fx.fill();});
+  fx.globalAlpha=1;
+  parts=parts.filter(p=>p.life>0);
+  if(parts.length)requestAnimationFrame(tickFx);else fxRun=false;
+}
+</script>
+</body>
+</html>
