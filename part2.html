@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Star-Spangled Scholars, Part II — Mrs. Halford's U.S. History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1B2A4E; --navy-deep:#111C38; --navy-mid:#24365F;
+  --parch:#F7F0DD; --parch-dk:#EFE4C8; --parch-line:#D9CBA4;
+  --red:#B22234; --red-dk:#8C1B29;
+  --gold:#D9A62E; --gold-lt:#F2C75C;
+  --ink:#243252; --ink-soft:#4A5878;
+  --green:#3E7A4E;
+  --disp:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --ui:'Public Sans', -apple-system, 'Segoe UI', Verdana, sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--ui); color:var(--parch); min-height:100vh;
+  background-color:var(--navy-deep);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(242,199,92,.06), transparent 34%),
+    radial-gradient(circle at 84% 78%, rgba(178,34,52,.10), transparent 40%),
+    radial-gradient(rgba(247,240,221,.055) 1px, transparent 1.6px),
+    radial-gradient(rgba(247,240,221,.035) 1px, transparent 1.6px);
+  background-size:auto,auto,110px 110px,70px 70px;
+  background-position:0 0,0 0,0 0,35px 55px;
+}
+.wrap{max-width:880px; margin:0 auto; padding:20px 16px 56px;}
+
+/* ---------- Masthead ---------- */
+.masthead{text-align:center; padding:26px 8px 18px;}
+.mast-eyebrow{
+  font-size:12px; font-weight:700; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gold-lt); margin-bottom:10px;
+}
+.mast-title{
+  font-family:var(--disp); font-weight:900; line-height:1.02;
+  font-size:clamp(38px,7.5vw,64px); color:var(--parch);
+  text-shadow:0 3px 0 rgba(0,0,0,.35);
+}
+.mast-title .red{color:#E4923F;}
+.mast-title em{font-style:italic; color:var(--gold-lt);}
+.mast-sub{
+  margin-top:12px; font-size:14px; color:#B9C3DC; font-weight:600; letter-spacing:.04em;
+}
+.bunting{
+  display:flex; justify-content:center; gap:8px; margin:16px auto 0; max-width:420px;
+}
+.bunting span{
+  width:34px; height:8px; border-radius:99px;
+}
+.bunting span:nth-child(odd){background:var(--red);}
+.bunting span:nth-child(even){background:var(--parch);}
+.bunting span.g{background:var(--gold);}
+
+/* ---------- Era picker ---------- */
+.era-bar{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:22px 0 6px;
+}
+.era-label{
+  width:100%; text-align:center; font-size:11px; font-weight:800; letter-spacing:.28em;
+  text-transform:uppercase; color:#8FA0C6; margin-bottom:2px;
+}
+.era-btn{
+  font-family:var(--ui); font-weight:700; font-size:13px; letter-spacing:.03em;
+  padding:9px 16px; border-radius:99px; cursor:pointer;
+  background:transparent; color:#C8D1E6; border:1.5px solid #3A4C7C;
+  transition:all .15s ease;
+}
+.era-btn:hover{border-color:var(--gold); color:var(--gold-lt);}
+.era-btn.on{background:var(--gold); border-color:var(--gold); color:var(--navy-deep);}
+.era-btn:focus-visible, button:focus-visible{outline:3px solid var(--gold-lt); outline-offset:2px;}
+
+/* ---------- Mode cards ---------- */
+.modes{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:18px;}
+@media(max-width:620px){.modes{grid-template-columns:1fr;}}
+.mode-card{
+  text-align:left; cursor:pointer; border:none; border-radius:14px; padding:20px 20px 18px;
+  background:linear-gradient(172deg, var(--parch), var(--parch-dk));
+  color:var(--ink); box-shadow:0 6px 0 rgba(0,0,0,.3), inset 0 0 0 1px rgba(217,203,164,.9);
+  position:relative; overflow:hidden; transition:transform .12s ease, box-shadow .12s ease;
+}
+.mode-card:hover{transform:translateY(-3px); box-shadow:0 9px 0 rgba(0,0,0,.3), inset 0 0 0 1px var(--gold);}
+.mode-card:active{transform:translateY(1px); box-shadow:0 4px 0 rgba(0,0,0,.3);}
+.mode-card::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.mode-ic{font-size:30px; line-height:1;}
+.mode-name{
+  font-family:var(--disp); font-weight:800; font-size:23px; margin:10px 0 4px; color:var(--navy);
+}
+.mode-desc{font-size:13.5px; color:var(--ink-soft); line-height:1.45;}
+.mode-tag{
+  display:inline-block; margin-top:10px; font-size:10.5px; font-weight:800; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--red);
+}
+
+/* ---------- Screens ---------- */
+.screen{display:none; animation:fadein .3s ease;}
+.screen.show{display:block;}
+@keyframes fadein{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:10px 0 16px;}
+.back-btn{
+  font-family:var(--ui); font-weight:700; font-size:13px; color:#C8D1E6; background:transparent;
+  border:1.5px solid #3A4C7C; border-radius:99px; padding:8px 15px; cursor:pointer;
+}
+.back-btn:hover{border-color:var(--gold); color:var(--gold-lt);}
+.mode-title{
+  font-family:var(--disp); font-weight:800; font-size:clamp(22px,4.5vw,30px); color:var(--parch); text-align:center;
+}
+.pill{
+  font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--gold-lt); border:1.5px solid #3A4C7C; padding:7px 13px; border-radius:99px; white-space:nowrap;
+}
+
+/* ---------- Star ring ---------- */
+.ring-row{display:flex; align-items:center; justify-content:center; gap:26px; flex-wrap:wrap; margin:6px 0 16px;}
+.star-ring{position:relative; width:132px; height:132px; flex:0 0 auto;}
+.star-ring .st{
+  position:absolute; width:22px; height:22px; left:55px; top:55px;
+  color:#3A4C7C; transition:color .25s ease, transform .25s ease; text-align:center; font-size:19px; line-height:22px;
+}
+.star-ring .st.hit{color:var(--gold-lt); text-shadow:0 0 10px rgba(242,199,92,.7); transform:scale(1.28) var(--rot,rotate(0));}
+.star-ring .st.miss{color:var(--red);}
+.ring-core{
+  position:absolute; inset:34px; border-radius:50%; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; background:rgba(247,240,221,.06);
+  border:1px solid rgba(247,240,221,.14);
+}
+.ring-num{font-family:var(--disp); font-weight:900; font-size:24px; color:var(--parch);}
+.ring-cap{font-size:9px; font-weight:800; letter-spacing:.2em; color:#8FA0C6; text-transform:uppercase;}
+.scoreboard{display:flex; gap:12px;}
+.score-box{
+  min-width:92px; text-align:center; background:rgba(247,240,221,.06);
+  border:1px solid rgba(247,240,221,.14); border-radius:12px; padding:10px 14px;
+}
+.score-box b{display:block; font-family:var(--disp); font-size:24px; font-weight:900; color:var(--parch);}
+.score-box span{font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#8FA0C6;}
+.streak-fire{color:var(--gold-lt);}
+
+/* ---------- Question card ---------- */
+.qcard{
+  background:linear-gradient(178deg, var(--parch), var(--parch-dk)); color:var(--ink);
+  border-radius:16px; padding:24px 24px 22px; box-shadow:0 8px 0 rgba(0,0,0,.3);
+  position:relative;
+}
+.qcard::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.q-eyebrow{
+  font-size:11px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--red); margin-bottom:8px;
+}
+.q-text{
+  font-family:var(--disp); font-weight:800; font-size:clamp(19px,3.6vw,24px); line-height:1.28; color:var(--navy);
+}
+.answers{display:grid; gap:10px; margin-top:18px;}
+.ans{
+  display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer;
+  background:#FFFDF6; border:1.5px solid var(--parch-line); border-radius:11px;
+  padding:13px 15px; font-family:var(--ui); font-size:15px; font-weight:600; color:var(--ink);
+  line-height:1.4; transition:border-color .12s, transform .12s, background .12s;
+}
+.ans:hover:not(:disabled){border-color:var(--navy); transform:translateX(3px);}
+.ans:disabled{cursor:default;}
+.ans .key{
+  flex:0 0 26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:800; background:var(--navy); color:var(--parch);
+}
+.ans.correct{background:#EAF4EA; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green);}
+.ans.correct .key{background:var(--green);}
+.ans.wrong{background:#F9E8E8; border-color:var(--red); box-shadow:inset 0 0 0 1px var(--red); animation:shake .3s;}
+.ans.wrong .key{background:var(--red);}
+.ans.dim{opacity:.55;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+/* ---------- History brief ---------- */
+.brief{
+  margin-top:16px; border-top:2px dashed var(--parch-line); padding-top:15px; display:none;
+}
+.brief.show{display:block; animation:fadein .25s ease;}
+.brief-verdict{font-family:var(--disp); font-weight:800; font-size:18px; margin-bottom:3px;}
+.brief-verdict.good{color:var(--green);} .brief-verdict.bad{color:var(--red);}
+.brief-head{
+  font-size:11px; font-weight:800; letter-spacing:.26em; text-transform:uppercase; color:var(--ink-soft); margin:10px 0 8px;
+}
+.brief-grid{display:grid; gap:7px;}
+.bw{display:grid; grid-template-columns:64px 1fr; gap:10px; font-size:13.5px; line-height:1.45; color:var(--ink);}
+.bw b{color:var(--red); font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; padding-top:2px;}
+.next-btn, .big-btn{
+  margin-top:16px; width:100%; cursor:pointer; border:none; border-radius:11px;
+  background:var(--navy); color:var(--parch); font-family:var(--ui); font-weight:800;
+  font-size:15px; letter-spacing:.06em; padding:14px; transition:background .12s, transform .12s;
+}
+.next-btn:hover, .big-btn:hover{background:var(--red); transform:translateY(-2px);}
+.big-btn.gold{background:var(--red);}
+.big-btn.gold:hover{background:var(--red-dk);}
+
+/* ---------- Results ---------- */
+.results{
+  text-align:center; background:linear-gradient(178deg, var(--parch), var(--parch-dk)); color:var(--ink);
+  border-radius:16px; padding:34px 24px 28px; box-shadow:0 8px 0 rgba(0,0,0,.3); position:relative; overflow:hidden;
+}
+.res-rank-eyebrow{font-size:11px; font-weight:800; letter-spacing:.3em; text-transform:uppercase; color:var(--ink-soft);}
+.res-rank{
+  font-family:var(--disp); font-weight:900; font-size:clamp(28px,6vw,42px); color:var(--navy); margin:6px 0 2px;
+}
+.res-medal{font-size:44px; margin-bottom:6px;}
+.res-line{font-size:14.5px; color:var(--ink-soft); max-width:480px; margin:8px auto 0; line-height:1.5;}
+.res-stats{display:flex; justify-content:center; gap:24px; margin:18px 0 4px; flex-wrap:wrap;}
+.res-stat b{display:block; font-family:var(--disp); font-size:30px; font-weight:900; color:var(--red);}
+.res-stat span{font-size:10.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-soft);}
+
+/* ---------- Matching ---------- */
+.match-board{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media(max-width:560px){.match-board{gap:8px;}}
+.match-col{display:grid; gap:9px; align-content:start;}
+.mcard{
+  cursor:pointer; text-align:left; border-radius:11px; padding:12px 13px; font-family:var(--ui);
+  font-weight:600; font-size:13.5px; line-height:1.38; transition:all .13s ease; border:1.5px solid transparent;
+}
+.mcard.term{
+  background:linear-gradient(172deg,var(--parch),var(--parch-dk)); color:var(--navy);
+  font-family:var(--disp); font-weight:800; font-size:15.5px; border-color:var(--parch-line);
+}
+.mcard.clue{background:rgba(247,240,221,.07); color:#DDE4F2; border-color:#3A4C7C;}
+.mcard:hover:not(:disabled){transform:translateY(-2px); border-color:var(--gold);}
+.mcard.sel{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold); transform:translateY(-2px);}
+.mcard.locked{opacity:.45; cursor:default; border-color:var(--green); box-shadow:inset 0 0 0 1px var(--green); transform:none;}
+.mcard.locked.term{background:#E7F0E7;}
+.mcard.no{animation:shake .3s; border-color:var(--red); box-shadow:0 0 0 2px var(--red);}
+
+/* ---------- Flashcards ---------- */
+.flash-zone{perspective:1200px; max-width:560px; margin:0 auto;}
+.flash{
+  position:relative; width:100%; min-height:330px; cursor:pointer; transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.3,.9,.35,1.05);
+}
+.flash.flipped{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  border-radius:16px; padding:26px; display:flex; flex-direction:column;
+  box-shadow:0 8px 0 rgba(0,0,0,.3);
+}
+.flash-front{
+  background:linear-gradient(178deg,var(--parch),var(--parch-dk)); color:var(--navy);
+  align-items:center; justify-content:center; text-align:center;
+}
+.flash-front::before{
+  content:""; position:absolute; top:0; left:0; right:0; height:6px; border-radius:16px 16px 0 0;
+  background:repeating-linear-gradient(90deg, var(--red) 0 26px, var(--parch) 26px 52px);
+}
+.flash-front .star{font-size:26px; color:var(--gold); margin-bottom:12px;}
+.flash-term{font-family:var(--disp); font-weight:900; font-size:clamp(26px,5.5vw,36px); line-height:1.1;}
+.flash-hint{margin-top:14px; font-size:11px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft);}
+.flash-back{
+  transform:rotateY(180deg); background:var(--navy-mid); color:var(--parch);
+  border:1px solid #3A4C7C; justify-content:center;
+}
+.flash-back .bw b{color:var(--gold-lt);}
+.flash-back .bw{color:#E4E9F5; grid-template-columns:60px 1fr; font-size:13px;}
+.flash-ctrl{display:flex; gap:10px; justify-content:center; margin-top:18px; flex-wrap:wrap;}
+.flash-ctrl button{
+  cursor:pointer; border-radius:99px; border:1.5px solid #3A4C7C; background:transparent;
+  color:#C8D1E6; font-family:var(--ui); font-weight:700; font-size:13.5px; padding:10px 18px;
+}
+.flash-ctrl button:hover{border-color:var(--gold); color:var(--gold-lt);}
+.flash-count{align-self:center; font-size:12px; font-weight:800; letter-spacing:.18em; color:#8FA0C6;}
+
+/* ---------- Music toggle ---------- */
+.music-btn{
+  position:fixed; right:16px; bottom:16px; z-index:60;
+  width:52px; height:52px; border-radius:50%; cursor:pointer;
+  background:var(--navy-mid); border:2px solid #3A4C7C; color:var(--parch);
+  font-size:22px; line-height:1; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.4); transition:all .15s ease;
+}
+.music-btn:hover{border-color:var(--gold); transform:translateY(-2px);}
+.music-btn.on{background:var(--red); border-color:var(--gold-lt);}
+.music-btn .note{display:inline-block;}
+.music-btn.on .note{animation:bob 1s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-3px) rotate(6deg);}}
+
+/* ---------- Part switch ---------- */
+.part-nav{display:flex; justify-content:flex-end; padding-top:4px;}
+.part-link{
+  font-size:12.5px; font-weight:800; letter-spacing:.05em; color:#C8D1E6; text-decoration:none;
+  border:1.5px solid #3A4C7C; border-radius:99px; padding:8px 15px; transition:all .15s ease;
+}
+.part-link:hover{border-color:var(--gold); color:var(--gold-lt);}
+.part-tag{
+  display:inline-block; margin-top:12px; font-size:11.5px; font-weight:800; letter-spacing:.28em;
+  text-transform:uppercase; color:var(--navy-deep); background:var(--gold); padding:6px 14px; border-radius:99px;
+}
+
+/* ---------- Miss lists ---------- */
+.miss-list{margin:16px auto 4px; max-width:520px; text-align:left; display:grid; gap:6px;}
+.miss-list:empty{display:none;}
+.miss-head{font-size:11px; font-weight:800; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-soft); text-align:center; margin-bottom:2px;}
+.miss-item{font-size:13px; line-height:1.45; color:var(--ink); background:#FFFDF6; border:1.2px solid var(--parch-line); border-radius:9px; padding:9px 12px;}
+.miss-item b{color:var(--red);}
+
+/* ---------- Rapid Fire ---------- */
+.rf-timer{height:12px; border-radius:99px; background:rgba(247,240,221,.08); border:1px solid #3A4C7C; overflow:hidden; margin:4px 0 14px;}
+.rf-bar{height:100%; width:100%; background:linear-gradient(90deg,var(--gold),var(--gold-lt)); transition:width .1s linear;}
+.rf-bar.low{background:linear-gradient(90deg,var(--red),#E4923F);}
+.rf-board{justify-content:center; margin-bottom:16px;}
+.rf-card{text-align:center; transition:box-shadow .15s ease;}
+.rf-card.good{box-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 0 4px var(--green);}
+.rf-card.bad{box-shadow:0 8px 0 rgba(0,0,0,.3), 0 0 0 4px var(--red); animation:shake .3s;}
+.rf-term{font-family:var(--disp); font-weight:900; font-size:clamp(24px,5vw,34px); color:var(--navy); line-height:1.15; margin:4px 0 14px;}
+.rf-claim{
+  background:#FFFDF6; border:1.5px solid var(--parch-line); border-radius:12px; padding:14px 16px; min-height:74px;
+  display:flex; flex-direction:column; justify-content:center; gap:5px;
+  font-size:16px; font-weight:600; color:var(--ink); line-height:1.45;
+}
+.rf-claim b{font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--red);}
+.rf-btns{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
+.rf-btn{
+  cursor:pointer; border:none; border-radius:12px; padding:16px 10px; font-family:var(--ui); font-weight:800;
+  font-size:18px; letter-spacing:.05em; color:#FFFDF6; box-shadow:0 4px 0 rgba(0,0,0,.25); transition:transform .1s ease;
+}
+.rf-btn:hover{transform:translateY(-2px);} .rf-btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.25);}
+.rf-true{background:var(--green);} .rf-false{background:var(--red);}
+.rf-fb{min-height:22px; margin-top:12px; font-size:14.5px; font-weight:800;}
+.rf-fb.good{color:var(--green);} .rf-fb.bad{color:var(--red);}
+
+/* ---------- Fireworks & misc ---------- */
+#fx{position:fixed; inset:0; pointer-events:none; z-index:50;}
+.footer{
+  text-align:center; margin-top:34px; font-size:12px; color:#7686AC; line-height:1.7;
+}
+.footer b{color:#B9C3DC;}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<button class="music-btn" id="musicBtn" aria-pressed="false" title="Play patriotic music" aria-label="Toggle patriotic music">
+  <span class="note">🎵</span>
+</button>
+<div class="wrap">
+
+<!-- ================= HOME ================= -->
+<section id="home" class="screen show">
+  <nav class="part-nav"><a class="part-link" href="index.html">← Part I: 1607–1848</a></nav>
+  <header class="masthead">
+    <div class="mast-eyebrow">Faith Tutorial &nbsp;•&nbsp; Mrs. Halford's U.S. History</div>
+    <h1 class="mast-title">Star-Spangled<br><em>Scholars</em></h1>
+    <div class="part-tag">Part II &nbsp;•&nbsp; 1848–1975</div>
+    <p class="mast-sub">From the Compromise of 1850 to the Vietnam Conflict — can you master the story of modern America?</p>
+    <div class="bunting" aria-hidden="true">
+      <span></span><span></span><span class="g"></span><span></span><span></span>
+    </div>
+  </header>
+
+  <div class="era-bar" id="eraBar">
+    <div class="era-label">Choose your era</div>
+    <button class="era-btn on" data-era="all">All Eras (41 terms)</button>
+    <button class="era-btn" data-era="1">A House Divided</button>
+    <button class="era-btn" data-era="2">Rebuilding &amp; the Gilded Age</button>
+    <button class="era-btn" data-era="3">Progressives &amp; the Great War</button>
+    <button class="era-btn" data-era="4">Depression to Vietnam</button>
+  </div>
+
+  <div class="modes">
+    <button class="mode-card" data-mode="quiz">
+      <div class="mode-ic">🎯</div>
+      <div class="mode-name">Freedom Quiz</div>
+      <div class="mode-desc">Thirteen questions — one for every stripe on the flag. Answer the Who, What, When, Where &amp; Why to earn your rank, then review your misses.</div>
+      <div class="mode-tag">Multiple Choice</div>
+    </button>
+    <button class="mode-card" data-mode="match">
+      <div class="mode-ic">🤝</div>
+      <div class="mode-name">Alliance Match</div>
+      <div class="mode-desc">Pair each term with its description. Fewer misses, more stars — a perfect round earns a “Bully!” from Teddy Roosevelt.</div>
+      <div class="mode-tag">Matching</div>
+    </button>
+    <button class="mode-card" data-mode="rapid">
+      <div class="mode-ic">🗞️</div>
+      <div class="mode-name">Extra! Extra!</div>
+      <div class="mode-desc">Hot off the press! Is each headline <b>fact</b> or <b>fake news</b>? Race a 60-second clock, build a streak, and learn from every miss.</div>
+      <div class="mode-tag">Fact or Fake News</div>
+    </button>
+    <button class="mode-card" data-mode="study">
+      <div class="mode-ic">📻</div>
+      <div class="mode-name">Fireside Study Deck</div>
+      <div class="mode-desc">Pull up a chair, FDR-style. Flip through every term with its full Who / What / When / Where / Why brief.</div>
+      <div class="mode-tag">Flashcards</div>
+    </button>
+  </div>
+
+  <div class="footer">
+    <b>How to play:</b> pick an era (or all of them), then choose a game. Your goal is the top rank: <b>Commander in Chief</b>.
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Freedom Quiz</div>
+    <div class="pill" id="quizEraPill">All Eras</div>
+  </div>
+
+  <div id="quizPlay">
+    <div class="ring-row">
+      <div class="star-ring" id="starRing" aria-hidden="true">
+        <div class="ring-core"><div class="ring-num" id="ringNum">1/13</div><div class="ring-cap">Stars</div></div>
+      </div>
+      <div class="scoreboard">
+        <div class="score-box"><b id="scoreVal">0</b><span>Score</span></div>
+        <div class="score-box"><b id="streakVal">0</b><span id="streakCap">Streak</span></div>
+      </div>
+    </div>
+
+    <div class="qcard">
+      <div class="q-eyebrow" id="qEyebrow">Question 1 of 13</div>
+      <div class="q-text" id="qText"></div>
+      <div class="answers" id="answers"></div>
+      <div class="brief" id="brief">
+        <div class="brief-verdict" id="briefVerdict"></div>
+        <div class="brief-head" id="briefTermHead">★ History Brief</div>
+        <div class="brief-grid" id="briefGrid"></div>
+        <button class="next-btn" id="nextBtn">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="quizDone" style="display:none;">
+    <div class="results">
+      <div class="res-medal" id="resMedal">🎖️</div>
+      <div class="res-rank-eyebrow" id="resEyebrow">Your rank</div>
+      <div class="res-rank" id="resRank"></div>
+      <div class="res-line" id="resLine"></div>
+      <div class="res-stats">
+        <div class="res-stat"><b id="resCorrect">0</b><span>Correct</span></div>
+        <div class="res-stat"><b id="resScore">0</b><span>Score</span></div>
+        <div class="res-stat"><b id="resBest">0</b><span>Best streak</span></div>
+      </div>
+      <div class="miss-list" id="quizMissList"></div>
+      <button class="big-btn gold" id="quizReview" style="display:none;"></button>
+      <button class="big-btn gold" id="quizAgain">Play Again</button>
+      <button class="big-btn" data-home style="margin-top:10px;">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATCH ================= -->
+<section id="match" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Alliance Match</div>
+    <div class="pill" id="matchPill">Misses: 0</div>
+  </div>
+  <div class="tl-note">Tap a <b>term</b>, then tap the <b>description</b> that goes with it. Match all six pairs!</div>
+  <div id="matchPlay" class="match-board">
+    <div class="match-col" id="matchTerms"></div>
+    <div class="match-col" id="matchClues"></div>
+  </div>
+  <div id="matchDone" style="display:none; margin-top:16px;">
+    <div class="results">
+      <div class="res-medal" id="mResMedal">⭐⭐⭐</div>
+      <div class="res-rank-eyebrow">Round complete</div>
+      <div class="res-rank" id="mResRank"></div>
+      <div class="res-line" id="mResLine"></div>
+      <button class="big-btn gold" id="matchAgain">New Round</button>
+      <button class="big-btn" data-home style="margin-top:10px;">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= RAPID FIRE ================= -->
+<section id="rapid" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Extra! Extra!</div>
+    <div class="pill" id="rfPill">60s</div>
+  </div>
+
+  <div id="rfIntro">
+    <div class="results">
+      <div class="res-medal">🗞️</div>
+      <div class="res-rank-eyebrow">60 seconds on the clock</div>
+      <div class="res-rank">Fact or Fake News?</div>
+      <div class="res-line">Hot off the press! Each headline pairs a term with a date or description. Is it real <b>fact</b> or <b>fake news</b>? Call it fast — correct answers in a row build a streak bonus, and every miss shows you the real story.</div>
+      <div class="res-line" style="font-size:13px;">On a keyboard? Press <b>←</b> for Fact and <b>→</b> for Fake News.</div>
+      <button class="big-btn gold" id="rfGo">Stop the Presses — Start! 🗞️</button>
+    </div>
+  </div>
+
+  <div id="rfPlay" style="display:none;">
+    <div class="rf-timer"><div class="rf-bar" id="rfBar"></div></div>
+    <div class="scoreboard rf-board">
+      <div class="score-box"><b id="rfScore">0</b><span>Score</span></div>
+      <div class="score-box"><b id="rfCorrect">0</b><span>Correct</span></div>
+      <div class="score-box"><b id="rfStreak">0</b><span id="rfStreakCap">Streak</span></div>
+    </div>
+    <div class="qcard rf-card" id="rfCard">
+      <div class="q-eyebrow">Fact or Fake News?</div>
+      <div class="rf-term" id="rfTerm"></div>
+      <div class="rf-claim"><b id="rfLabel"></b><span id="rfValue"></span></div>
+      <div class="rf-btns">
+        <button class="rf-btn rf-true" id="rfTrue">✓ Fact</button>
+        <button class="rf-btn rf-false" id="rfFalse">✗ Fake News</button>
+      </div>
+      <div class="rf-fb" id="rfFb"></div>
+    </div>
+  </div>
+
+  <div id="rfDone" style="display:none;">
+    <div class="results">
+      <div class="res-medal" id="rfMedal"></div>
+      <div class="res-rank-eyebrow">Stop the presses!</div>
+      <div class="res-rank" id="rfRank"></div>
+      <div class="res-line" id="rfLine"></div>
+      <div class="res-stats">
+        <div class="res-stat"><b id="rfResCorrect">0</b><span>Correct</span></div>
+        <div class="res-stat"><b id="rfResAcc">0%</b><span>Accuracy</span></div>
+        <div class="res-stat"><b id="rfResBest">0</b><span>Best streak</span></div>
+      </div>
+      <div class="miss-list" id="rfMissList"></div>
+      <button class="big-btn gold" id="rfAgain">Race Again</button>
+      <button class="big-btn" data-home style="margin-top:10px;">Back to Home</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDY ================= -->
+<section id="study" class="screen">
+  <div class="topbar">
+    <button class="back-btn" data-home>← Home</button>
+    <div class="mode-title">Fireside Study Deck</div>
+    <div class="pill" id="studyPill">1 / 41</div>
+  </div>
+  <div class="flash-zone">
+    <div class="flash" id="flash" role="button" tabindex="0" aria-label="Flashcard — press Enter or tap to flip">
+      <div class="flash-face flash-front">
+        <div class="star">★ ★ ★</div>
+        <div class="flash-term" id="flashTerm"></div>
+        <div class="flash-hint">Tap card to reveal the 5 W's</div>
+      </div>
+      <div class="flash-face flash-back">
+        <div class="brief-grid" id="flashBack"></div>
+      </div>
+    </div>
+    <div class="flash-ctrl">
+      <button id="fPrev">← Previous</button>
+      <button id="fFlip">Flip Card</button>
+      <button id="fShuffle">🔀 Shuffle</button>
+      <button id="fNext">Next →</button>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+const DATA=[
+/* ===== ERA 1: A House Divided ===== */
+{t:"Compromise of 1850",c:"d",era:1,ws:"1850",
+ who:"Proposed by Senator Henry Clay and pushed through Congress by Senator Stephen A. Douglas.",
+ what:"A package of laws admitting California as a free state, ending the slave trade in Washington, D.C., letting Utah and New Mexico decide on slavery, and creating a stronger Fugitive Slave Act",
+ when:"Passed in 1850.",
+ where:"Congress in Washington, D.C., settling questions about land won in the Mexican Cession.",
+ why:"It delayed civil war for about a decade, but the harsh Fugitive Slave Act outraged Northerners by forcing them to help return people who had escaped slavery."},
+{t:"Kansas-Nebraska Act",c:"d",era:1,ws:"1854",
+ who:"Written by Senator Stephen A. Douglas of Illinois and signed by President Franklin Pierce.",
+ what:"A law letting settlers in Kansas and Nebraska vote on whether to allow slavery (popular sovereignty), repealing the Missouri Compromise line",
+ when:"Passed in 1854.",
+ where:"The Kansas and Nebraska territories, where violence broke out in 'Bleeding Kansas.'",
+ why:"It wiped out the Missouri Compromise, set off bloody fighting in Kansas, and led directly to the founding of the Republican Party."},
+{t:"Dred Scott v. Sandford",c:"d",era:1,ws:"1857",
+ who:"Dred Scott, an enslaved man suing for his freedom; Chief Justice Roger B. Taney wrote the decision.",
+ what:"A Supreme Court case ruling that Black Americans were not citizens and that Congress could not ban slavery in the territories",
+ when:"Decided in 1857.",
+ where:"The U.S. Supreme Court; Scott had lived in free Illinois and the free Wisconsin Territory.",
+ why:"It declared the Missouri Compromise unconstitutional, enraged the North, and pushed the nation closer to civil war."},
+{t:"Lincoln’s “Speech on the Mexican War”",c:"d",era:1,ws:"1848",
+ who:"Abraham Lincoln, then a first-term Whig congressman from Illinois.",
+ what:"A speech challenging President Polk to prove the Mexican-American War began on American soil — part of Lincoln's 'Spot Resolutions'",
+ when:"Delivered January 12, 1848.",
+ where:"The U.S. House of Representatives in Washington, D.C.",
+ why:"It showed Lincoln questioning a president's power to start a war; it was unpopular back home ('Spotty Lincoln') but revealed his willingness to take a principled stand."},
+{t:"Declaration of Sentiments (Seneca Falls)",c:"d",era:1,ws:"1848",
+ who:"Written mainly by Elizabeth Cady Stanton, with Lucretia Mott; signed by about 100 people, including Frederick Douglass.",
+ what:"A document modeled on the Declaration of Independence proclaiming that 'all men and women are created equal,' with resolutions including the demand for women's right to vote",
+ when:"Adopted in July 1848.",
+ where:"The Seneca Falls Convention in Seneca Falls, New York.",
+ why:"It launched the organized women's rights movement in America — the start of a 72-year road to the Nineteenth Amendment."},
+{t:"Emancipation Proclamation",c:"d",era:1,ws:"1863",
+ who:"Issued by President Abraham Lincoln.",
+ what:"An executive order declaring freedom for enslaved people in Confederate states still in rebellion",
+ when:"Announced in September 1862 after Antietam; took effect January 1, 1863.",
+ where:"It applied to the Confederate states — not to the slave-holding border states loyal to the Union.",
+ why:"It made ending slavery a goal of the war, kept Britain and France from aiding the Confederacy, and opened the Union army to about 180,000 Black soldiers."},
+{t:"Sherman’s “War Is Cruelty” Letter",c:"d",era:1,ws:"1864",
+ who:"Union General William Tecumseh Sherman, writing to the mayor and city council of Atlanta.",
+ what:"A letter defending Sherman's order to evacuate civilians from Atlanta, declaring that 'war is cruelty, and you cannot refine it'",
+ when:"Written in September 1864.",
+ where:"Atlanta, Georgia, which Sherman's army had just captured.",
+ why:"It explained Sherman's 'hard war' thinking — breaking the South's will by destroying its resources — which led to his March to the Sea."},
+{t:"Thirteenth Amendment",c:"d",era:1,ws:"1865",
+ who:"Championed by President Lincoln, passed by Congress, and ratified by the states.",
+ what:"The constitutional amendment abolishing slavery throughout the United States (except as punishment for a crime)",
+ when:"Passed by Congress in January 1865; ratified in December 1865.",
+ where:"Passed in Congress in Washington, D.C., then ratified by the states.",
+ why:"It ended slavery permanently and everywhere in the nation — going far beyond the wartime limits of the Emancipation Proclamation."},
+{t:"Robert E. Lee",c:"p",era:1,ws:"1807–1870",
+ who:"A Virginia-born West Point officer who commanded the Confederate Army of Northern Virginia.",
+ what:"Leading the Confederacy's main army to major victories, then surrendering to Grant at Appomattox",
+ when:"1807–1870; commanded the Army of Northern Virginia from 1862 to 1865.",
+ where:"Virginia; his invasions of the North were turned back at Antietam (Maryland) and Gettysburg (Pennsylvania).",
+ why:"His skill kept the Confederacy fighting for years, and his surrender in April 1865 effectively ended the Civil War."},
+{t:"George B. McClellan",c:"p",era:1,ws:"1826–1885",
+ who:"A Union general who built and trained the Army of the Potomac — loved by his troops but famously overcautious.",
+ what:"Commanding the Union army in the East, including at Antietam, and later running for president against Lincoln",
+ when:"1826–1885; removed from command in November 1862; ran for president in 1864.",
+ where:"Virginia's Peninsula Campaign and the Battle of Antietam in Maryland.",
+ why:"His win at Antietam allowed Lincoln to issue the Emancipation Proclamation, but his caution let Lee escape; he lost the 1864 election to Lincoln."},
+{t:"Ulysses S. Grant",c:"p",era:1,ws:"1822–1885",
+ who:"A determined Union general from Ohio who became the 18th president.",
+ what:"Winning key Union victories, accepting Lee's surrender, and serving as president during Reconstruction",
+ when:"1822–1885; president from 1869 to 1877.",
+ where:"Vicksburg, Mississippi; the campaigns in Virginia; Appomattox Court House.",
+ why:"His relentless strategy won the war; as president he worked to protect freedpeople's rights, though scandals in his administration hurt his reputation."},
+
+/* ===== ERA 2: Rebuilding & the Gilded Age ===== */
+{t:"Wade-Davis Bill",c:"d",era:2,ws:"1864",
+ who:"Radical Republicans Senator Benjamin Wade and Representative Henry Winter Davis.",
+ what:"A strict Reconstruction plan requiring a majority of a Southern state's white men to swear loyalty before it could rejoin the Union",
+ when:"Passed by Congress in 1864.",
+ where:"Congress in Washington, D.C.; Lincoln blocked it with a pocket veto.",
+ why:"It exposed the split between Lincoln's lenient 10 percent plan and the Radical Republicans' tougher approach — a fight that shaped all of Reconstruction."},
+{t:"Freedmen’s Bureau",c:"d",era:2,ws:"1865",
+ who:"A federal agency led by General Oliver O. Howard, serving formerly enslaved people and poor white Southerners.",
+ what:"A government agency providing food, clothing, medical care, legal help, and schools",
+ when:"Created in March 1865; operated until 1872.",
+ where:"Across the former Confederate states.",
+ why:"It was the first major federal relief agency and founded thousands of schools, helping start Black colleges like Howard University."},
+{t:"Fourteenth Amendment",c:"d",era:2,ws:"1868",
+ who:"Written by Republicans in Congress; Southern states had to ratify it to rejoin the Union.",
+ what:"The constitutional amendment making everyone born in the U.S. a citizen and guaranteeing 'equal protection of the laws'",
+ when:"Ratified in 1868.",
+ where:"Passed in Congress, then ratified by the states.",
+ why:"It overturned the Dred Scott decision and became the foundation for later civil rights victories, including Brown v. Board of Education."},
+{t:"Homestead Act",c:"d",era:2,ws:"1862",
+ who:"Signed by President Lincoln; used by settlers including immigrants, freedpeople, and women heading households.",
+ what:"A law giving 160 acres of public land to settlers who lived on and farmed it for five years",
+ when:"Passed in 1862.",
+ where:"The western frontier, especially the Great Plains.",
+ why:"It drew millions of settlers west and built farming communities — while pushing Native peoples off their lands."},
+{t:"Dawes Act",c:"d",era:2,ws:"1887",
+ who:"Sponsored by Senator Henry Dawes; it targeted Native American nations.",
+ what:"A law breaking up tribal reservation land into individual family plots, with 'leftover' land sold to white settlers",
+ when:"Passed in 1887.",
+ where:"Native American reservations in the West.",
+ why:"It aimed to force Native Americans to assimilate; instead, tribal landholdings fell from about 138 million acres to about 48 million by 1934."},
+{t:"Chinese Exclusion Act",c:"d",era:2,ws:"1882",
+ who:"Passed by Congress and signed by President Chester A. Arthur; it targeted Chinese laborers.",
+ what:"The first major federal law to ban immigration of a specific ethnic group",
+ when:"Passed in 1882; made permanent in 1902 and not repealed until 1943.",
+ where:"Aimed mainly at Chinese workers on the West Coast, especially California.",
+ why:"It reflected rising nativism and set a precedent for restricting immigration based on national origin."},
+{t:"Pendleton Act",c:"d",era:2,ws:"1883",
+ who:"Sponsored by Senator George Pendleton after President James Garfield was killed by a disappointed office-seeker.",
+ what:"A law requiring that certain federal jobs be filled by merit, through exams, instead of as political rewards",
+ when:"Passed in 1883.",
+ where:"The federal government in Washington, D.C.",
+ why:"It began civil service reform and weakened the 'spoils system' of handing out government jobs to party loyalists."},
+{t:"Gilded Age",c:"m",era:2,ws:"1870s–1900",
+ who:"Industrialists like Andrew Carnegie, John D. Rockefeller, and Cornelius Vanderbilt — and millions of workers and immigrants. Mark Twain named it.",
+ what:"An era of booming industry, enormous fortunes, and political corruption covering up deep poverty",
+ when:"Roughly the 1870s to 1900.",
+ where:"Fast-growing industrial cities like New York, Pittsburgh, and Chicago.",
+ why:"It made America an industrial giant, but its inequality and corruption sparked the labor movement and Progressive reform."},
+{t:"Homestead Strike",c:"e",era:2,ws:"1892",
+ who:"Steelworkers' union members versus Carnegie Steel manager Henry Clay Frick and hired Pinkerton guards.",
+ what:"A violent strike in which a gun battle broke out between striking steelworkers and Pinkerton guards",
+ when:"1892.",
+ where:"Carnegie's steel works in Homestead, Pennsylvania, near Pittsburgh.",
+ why:"The union was crushed, setting back steelworker unions for decades and showing the power of big business over labor."},
+{t:"Pullman Strike",c:"e",era:2,ws:"1894",
+ who:"The American Railway Union led by Eugene V. Debs versus the Pullman Company; President Grover Cleveland sent federal troops.",
+ what:"A nationwide railroad strike that began after the Pullman Company cut wages without lowering rents in its company town",
+ when:"1894.",
+ where:"Began in the company town of Pullman, near Chicago, Illinois, and spread across the country.",
+ why:"A federal court order and federal troops broke the strike, showing the government siding with business; Debs went on to lead American socialism."},
+{t:"Triangle Shirtwaist Fire",c:"e",era:2,ws:"1911",
+ who:"Mostly young immigrant women working in the garment industry; 146 workers died.",
+ what:"A factory fire in which locked doors and poor safety measures trapped workers inside",
+ when:"March 25, 1911.",
+ where:"The Triangle Shirtwaist Factory in New York City.",
+ why:"The tragedy sparked dozens of new workplace safety and labor laws — a turning point for Progressive reform."},
+
+/* ===== ERA 3: Progressives & the Great War ===== */
+{t:"Progressivism",c:"m",era:3,ws:"1890–1920",
+ who:"Reformers like muckraking journalists Upton Sinclair and Ida Tarbell, social worker Jane Addams, and Presidents Theodore Roosevelt and Woodrow Wilson.",
+ what:"A reform movement using government to fix the problems of industrial America — corruption, monopolies, unsafe work, and unsafe food",
+ when:"About 1890 to 1920.",
+ where:"Nationwide, especially in growing cities, at the local, state, and federal levels.",
+ why:"It produced trust-busting, food and drug safety laws, the direct election of senators, women's suffrage, and more."},
+{t:"Theodore Roosevelt",c:"p",era:3,ws:"1858–1919",
+ who:"An energetic New Yorker, 'Rough Rider' hero of the Spanish-American War, and the 26th president.",
+ what:"Trust-busting, the 'Square Deal,' conserving national forests and parks, and building the Panama Canal",
+ when:"1858–1919; president from 1901 to 1909.",
+ where:"New York; the White House; San Juan Hill in Cuba; the Panama Canal Zone.",
+ why:"He expanded presidential power to regulate big business and protect consumers and nature, and he made America a world power."},
+{t:"Woodrow Wilson",c:"p",era:3,ws:"1856–1924",
+ who:"A former Princeton University president and New Jersey governor who became the 28th president.",
+ what:"Leading Progressive reforms and guiding America through World War I, then proposing the Fourteen Points and the League of Nations",
+ when:"1856–1924; president from 1913 to 1921.",
+ where:"Washington, D.C., and the Paris Peace Conference of 1919.",
+ why:"He signed the Federal Reserve Act and led the nation through WWI, but the Senate rejected his League of Nations."},
+{t:"Women’s Suffrage",c:"m",era:3,ws:"1920",
+ who:"Leaders like Susan B. Anthony, Carrie Chapman Catt, and Alice Paul, and generations of suffragists.",
+ what:"The movement that won women the right to vote through the Nineteenth Amendment",
+ when:"The campaign began at Seneca Falls in 1848; the Nineteenth Amendment was ratified in 1920.",
+ where:"Nationwide; western states like Wyoming allowed women to vote first, and Tennessee cast the deciding ratification vote.",
+ why:"It doubled the number of eligible voters and completed a struggle that lasted more than 70 years."},
+{t:"Federal Reserve Act",c:"d",era:3,ws:"1913",
+ who:"Signed by President Woodrow Wilson.",
+ what:"A law creating the Federal Reserve System — a central bank with 12 regional banks — to manage the nation's money supply",
+ when:"Passed in 1913.",
+ where:"Federal Reserve banks across the country, overseen by a board in Washington, D.C.",
+ why:"It gave the nation tools to prevent bank panics and manage currency; it is still America's central bank today."},
+{t:"Triple Alliance",c:"m",era:3,ws:"1882",
+ who:"Germany, Austria-Hungary, and Italy.",
+ what:"A military alliance in which each member pledged to defend the others",
+ when:"Formed in 1882.",
+ where:"Central Europe.",
+ why:"It was one of the two rival alliance systems that pulled Europe into World War I; Italy later switched sides, joining the Allies in 1915."},
+{t:"Triple Entente",c:"m",era:3,ws:"1907",
+ who:"France, Russia, and Great Britain.",
+ what:"An alliance formed to balance the growing power of Germany",
+ when:"Completed in 1907.",
+ where:"Europe.",
+ why:"Its members became the Allied Powers of World War I — the side the United States joined in 1917."},
+{t:"Total War",c:"m",era:3,ws:"1914–1918",
+ who:"Entire nations at war — soldiers, factory workers, farmers, and families on the home front.",
+ what:"A kind of warfare in which a nation commits all of its people, industry, and resources to winning",
+ when:"Seen in the Civil War and fully in World War I (1914–1918).",
+ where:"On battlefields and home fronts alike.",
+ why:"It blurred the line between soldiers and civilians; in WWI, America used the draft, war bonds, rationing, and propaganda to mobilize everyone."},
+{t:"World War I",c:"e",era:3,ws:"1914–1918",
+ who:"The Allied Powers (Britain, France, Russia, and later the U.S.) against the Central Powers (Germany, Austria-Hungary, and the Ottoman Empire).",
+ what:"A global war sparked by the assassination of Austria-Hungary's Archduke Franz Ferdinand",
+ when:"1914–1918; the United States entered in April 1917.",
+ where:"Mainly Europe, especially the trenches of the Western Front in France.",
+ why:"Millions died, empires collapsed, America emerged as a world power, and the Treaty of Versailles helped set the stage for World War II."},
+
+/* ===== ERA 4: Depression to Vietnam ===== */
+{t:"Great Depression",c:"e",era:4,ws:"1929–1939",
+ who:"Americans of every background — about one in four workers lost their jobs; Presidents Herbert Hoover and Franklin Roosevelt led the response.",
+ what:"The worst economic collapse in American history",
+ when:"Began with the stock market crash of October 1929 and lasted through the 1930s.",
+ where:"Nationwide and worldwide, worsened by the Dust Bowl on the Great Plains.",
+ why:"It led to the New Deal and permanently expanded the federal government's role in the economy."},
+{t:"Bank Holiday",c:"e",era:4,ws:"1933",
+ who:"Declared by President Franklin D. Roosevelt.",
+ what:"The temporary closing of every bank in the nation to stop panic withdrawals, reopening only banks found to be sound",
+ when:"March 6, 1933 — two days after FDR took office.",
+ where:"Banks across the entire United States.",
+ why:"Combined with FDR's first 'fireside chat,' it restored trust — when banks reopened, people deposited more money than they withdrew."},
+{t:"Franklin D. Roosevelt",c:"p",era:4,ws:"1882–1945",
+ who:"A former New York governor who became the 32nd president — the only one elected four times.",
+ what:"Leading America through the Great Depression with the New Deal and through most of World War II",
+ when:"1882–1945; president from 1933 until his death in 1945.",
+ where:"Washington, D.C., speaking to the nation through radio 'fireside chats.'",
+ why:"His New Deal created programs like Social Security and reshaped the federal government; his four terms led to the 22nd Amendment's two-term limit."},
+{t:"Dwight D. Eisenhower",c:"p",era:4,ws:"1890–1969",
+ who:"A Kansas-raised general who served as Supreme Allied Commander in WWII and then as the 34th president.",
+ what:"Commanding the D-Day invasion of Europe, then serving as president during the 1950s Cold War",
+ when:"1890–1969; president from 1953 to 1961.",
+ where:"Normandy, France (D-Day); Washington, D.C.; Little Rock, Arkansas, where he sent troops to enforce school integration.",
+ why:"He led the Allied victory in Europe; as president he ended fighting in Korea, built the Interstate Highway System, and enforced Brown v. Board of Education."},
+{t:"Richard Nixon",c:"p",era:4,ws:"1913–1994",
+ who:"A California politician, Eisenhower's vice president, and the 37th president.",
+ what:"Opening relations with China, ending U.S. combat in Vietnam — and resigning over the Watergate scandal",
+ when:"1913–1994; president from 1969 to 1974.",
+ where:"Washington, D.C.; his historic 1972 visit to China.",
+ why:"He achieved major foreign-policy breakthroughs and created the EPA, but became the only president to resign, in August 1974."},
+{t:"Marshall Plan",c:"d",era:4,ws:"1948",
+ who:"Proposed by Secretary of State George C. Marshall; supported by President Harry Truman.",
+ what:"A U.S. program giving about $13 billion to rebuild Western Europe after World War II",
+ when:"Proposed in 1947; ran from 1948 to 1952.",
+ where:"The war-torn nations of Western Europe.",
+ why:"It rebuilt Europe's economies and helped keep those nations from turning to communism — a key early Cold War strategy."},
+{t:"Korean Conflict",c:"e",era:4,ws:"1950–1953",
+ who:"Communist North Korea (backed by China and the Soviet Union) against South Korea, the United States, and UN forces.",
+ what:"A war that began when communist North Korea invaded South Korea",
+ when:"1950–1953, ending in an armistice.",
+ where:"The Korean Peninsula in East Asia.",
+ why:"It was the first major Cold War fight to contain communism; it ended in a stalemate near the 38th parallel, and Korea remains divided today."},
+{t:"Vietnam Conflict",c:"e",era:4,ws:"1955–1975",
+ who:"Communist North Vietnam and the Viet Cong against South Vietnam and the United States; Presidents Kennedy, Johnson, and Nixon.",
+ what:"A long war to stop communism from taking over South Vietnam, costing about 58,000 American lives",
+ when:"U.S. involvement grew from the 1950s; major U.S. combat ran 1965–1973; Saigon fell in 1975.",
+ where:"Vietnam, in Southeast Asia.",
+ why:"It deeply divided Americans, sparked mass protests, ended in a communist victory, and made Americans more skeptical of government."},
+{t:"Gulf of Tonkin Resolution",c:"d",era:4,ws:"1964",
+ who:"Passed by Congress at the request of President Lyndon B. Johnson.",
+ what:"A resolution giving the president broad power to use military force in Vietnam without a declaration of war",
+ when:"August 1964.",
+ where:"Passed after reported attacks on U.S. destroyers in the Gulf of Tonkin, off North Vietnam.",
+ why:"It opened the door to massive escalation in Vietnam; doubts about the attacks led Congress to repeal it in 1971 and pass the War Powers Resolution in 1973."},
+{t:"Brown v. Board of Education",c:"d",era:4,ws:"1954",
+ who:"Linda Brown's family and NAACP lawyers led by Thurgood Marshall; Chief Justice Earl Warren wrote the decision.",
+ what:"A Supreme Court case ruling that racial segregation in public schools is unconstitutional",
+ when:"Decided in 1954.",
+ where:"The case began in Topeka, Kansas, and was decided by the U.S. Supreme Court.",
+ why:"It overturned the 'separate but equal' rule of Plessy v. Ferguson and became a landmark victory of the civil rights movement."}
+];
+
+
+/* ============================================================ HELPERS */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let ERA="all";
+const pool=()=>ERA==="all"?DATA.slice():DATA.filter(d=>d.era===+ERA);
+const CFG={"eras": {"1": "A House Divided", "2": "Rebuilding & the Gilded Age", "3": "Progressives & the Great War", "4": "Depression to Vietnam"}, "the": ["Compromise of 1850", "Kansas-Nebraska Act", "Declaration of Sentiments (Seneca Falls)", "Emancipation Proclamation", "Thirteenth Amendment", "Wade-Davis Bill", "Freedmen’s Bureau", "Fourteenth Amendment", "Homestead Act", "Dawes Act", "Chinese Exclusion Act", "Pendleton Act", "Gilded Age", "Homestead Strike", "Pullman Strike", "Triangle Shirtwaist Fire", "Federal Reserve Act", "Triple Alliance", "Triple Entente", "Great Depression", "Bank Holiday", "Marshall Plan", "Korean Conflict", "Vietnam Conflict", "Gulf of Tonkin Resolution"], "plural": [], "ranks": [[100, "🎖️", "Commander in Chief", "A perfect 13 for 13 — the Oval Office is yours. Mrs. Halford salutes you!"], [85, "⭐", "Five-Star General", "Outstanding! Eisenhower would trust you with the D-Day plans."], [70, "📣", "Progressive Reformer", "Strong work! A little more study and you'll be running the country."], [50, "📰", "Muckraker", "You're digging up the facts — now drill those 5 W's and come back for a higher rank."], [0, "🪖", "Raw Recruit", "Every general started as a recruit! Pull up the Fireside Study Deck, then try again."]], "matchRanks": [["⭐⭐⭐", "Bully! A Perfect Round", "Not a single miss — Teddy Roosevelt would call that bully!"], ["⭐⭐", "Sharp-Eyed Statesman", "Only {n} miss{es} — excellent matching. One more round for perfection?"], ["⭐", "Steady Recruit", "{n} misses — solid effort. Review the Study Deck and those pairs will stick."], ["🪖", "Raw Recruit", "{n} misses — this round was tough! Flip through the flashcards and charge back in."]], "rf": {"wasTrue": "✗ That one was a fact!", "wasFalse": "✗ Fake news!", "keysTrue": ["arrowleft"], "keysFalse": ["arrowright"], "ranks": [[20, "📰", "Editor-in-Chief", "Twenty or more in sixty seconds — you run this newsroom!"], [14, "🖋️", "Ace Reporter", "Sharp eye for the truth! A few more rounds and you'll make Editor-in-Chief."], [8, "🔍", "Cub Reporter", "Good instincts! Check the real stories below and chase the next scoop."], [0, "📣", "Newsie", "Every great reporter started selling papers on the corner — study the stories below and try again."]]}};
+const eraName=()=>ERA==="all"?"All Eras":CFG.eras[ERA];
+function screen(id){if(id!=="rapid")stopRapid();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("show"));$(id).classList.add("show");window.scrollTo({top:0});}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",()=>screen("home")));
+document.querySelectorAll(".era-btn").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".era-btn").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");ERA=b.dataset.era;
+}));
+document.querySelectorAll(".mode-card").forEach(b=>b.addEventListener("click",()=>{
+  const m=b.dataset.mode;
+  if(m==="quiz")startQuiz();
+  if(m==="match")startMatch();
+  if(m==="rapid")startRapid();
+  if(m==="study")startStudy();
+}));
+function briefHTML(e){
+  return `<div class="bw"><b>Who</b><span>${e.who}</span></div>
+  <div class="bw"><b>What</b><span>${e.what}.</span></div>
+  <div class="bw"><b>When</b><span>${e.when}</span></div>
+  <div class="bw"><b>Where</b><span>${e.where}</span></div>
+  <div class="bw"><b>Why</b><span>${e.why}</span></div>`;
+}
+function distinct(list,key,correct,n){
+  const seen=new Set([correct[key]]);const out=[];
+  for(const e of shuffle(list.slice())){
+    if(e===correct||seen.has(e[key]))continue;
+    seen.add(e[key]);out.push(e[key]);
+    if(out.length===n)break;
+  }
+  return out;
+}
+/* Wrong answers must sound like real alternatives: draw from the SAME category
+   (person/event/document/movement) first, widening to person-vs-not only if needed. */
+function pickWrong(e,key){
+  const same=DATA.filter(d=>d.c===e.c);
+  let w=distinct(same,key,e,3);
+  if(w.length<3){
+    const wide=e.c==="p"?same:DATA.filter(d=>d.c!=="p");
+    for(const v of distinct(wide,key,e,6)){
+      if(!w.includes(v)&&v!==e[key]){w.push(v);if(w.length===3)break;}
+    }
+  }
+  return w;
+}
+
+/* ============================================================ STAR RING */
+function buildRing(n){
+  const ring=$("starRing");
+  ring.querySelectorAll(".st").forEach(s=>s.remove());
+  for(let i=0;i<n;i++){
+    const s=document.createElement("div");s.className="st";s.textContent="★";
+    const ang=(-90+i*(360/n))*Math.PI/180,r=55;
+    s.style.transform=`translate(${Math.cos(ang)*r}px, ${Math.sin(ang)*r}px)`;
+    s.style.setProperty("--rot","rotate(0deg)");
+    ring.appendChild(s);
+  }
+}
+function lightStar(i,ok){
+  const stars=$("starRing").querySelectorAll(".st");
+  if(stars[i])stars[i].classList.add(ok?"hit":"miss");
+}
+
+/* ============================================================ QUIZ */
+let Q={qs:[],i:0,score:0,streak:0,best:0,correct:0,n:13,missed:[],review:false};
+function makeQuestions(){
+  const p=pool(),persons=DATA.filter(d=>d.c==="p"),qs=[];
+  const combos=[];
+  for(const e of p){
+    const opts=e.c==="p"?["whoid","when","where","why","what"]:["what","when","where","why"];
+    for(const type of opts)combos.push([e,type]);
+  }
+  shuffle(combos);
+  const cap=Math.max(1,Math.ceil(13/p.length)),perEntry={};
+  for(const [e,type] of combos){
+    if((perEntry[e.t]||0)>=cap)continue;
+    const q=buildQ(e,type,persons);
+    if(q){q.answers=shuffle(q.answers);qs.push(q);perEntry[e.t]=(perEntry[e.t]||0)+1;}
+    if(qs.length===13)break;
+  }
+  return qs;
+}
+function buildQ(e,type,persons){
+    const THE_SET=new Set(CFG.the),PL=new Set(CFG.plural);
+    const at=e.c==="p"?e.t:(e.t.startsWith("The ")?"the "+e.t.slice(4):(THE_SET.has(e.t)?"the "+e.t:e.t));
+    const be=PL.has(e.t)?"were":"was",dd=PL.has(e.t)?"do":"does";
+    let q=null;
+    if(type==="whoid"){
+      const wrong=distinct(persons,"t",e,3);
+      if(wrong.length===3)q={e,prompt:`Who was this? — ${e.who}`,tag:"WHO?",answers:wrong.concat(e.t),correct:e.t,hideTerm:true};
+    }else if(type==="what"){
+      const wrong=pickWrong(e,"what");
+      if(wrong.length===3)q={e,prompt:e.c==="p"?`What is ${e.t} best known for?`:`In a sentence — what ${be} ${at}?`,tag:"WHAT?",answers:wrong.concat(e.what),correct:e.what};
+    }else if(type==="when"){
+      const wrong=pickWrong(e,"ws");
+      if(wrong.length===3)q={e,prompt:e.c==="p"?`When did ${e.t} live and make history?`:`When are we? Place ${at} in time.`,tag:"WHEN?",answers:wrong.concat(e.ws),correct:e.ws};
+    }else if(type==="where"){
+      const wrong=pickWrong(e,"where");
+      if(wrong.length===3)q={e,prompt:`Where does the story of ${at} take place?`,tag:"WHERE?",answers:wrong.concat(e.where),correct:e.where};
+    }else{
+      const wrong=pickWrong(e,"why");
+      if(wrong.length===3)q={e,prompt:`Why ${dd} ${at} matter in American history?`,tag:"WHY?",answers:wrong.concat(e.why),correct:e.why};
+    }
+    return q;
+}
+function makeReviewQs(list){
+  const persons=DATA.filter(d=>d.c==="p"),qs=[];
+  for(const e of shuffle(list.slice())){
+    const opts=shuffle(e.c==="p"?["whoid","what","when","where","why"]:["what","when","where","why"]);
+    for(const t of opts){const q=buildQ(e,t,persons);if(q){q.answers=shuffle(q.answers);qs.push(q);break;}}
+  }
+  return qs;
+}
+function startQuiz(reviewList){
+  const review=Array.isArray(reviewList)&&reviewList.length>0;
+  const qs=review?makeReviewQs(reviewList):makeQuestions();
+  Q={qs,i:0,score:0,streak:0,best:0,correct:0,n:qs.length,missed:[],review};
+  buildRing(Q.n);
+  $("quizEraPill").textContent=review?"Review Round":eraName();
+  $("quizPlay").style.display="";$("quizDone").style.display="none";
+  screen("quiz");renderQ();
+}
+function renderQ(){
+  const q=Q.qs[Q.i];
+  $("ringNum").textContent=`${Q.i+1}/${Q.n}`;
+  $("qEyebrow").textContent=`${q.tag}  •  Question ${Q.i+1} of ${Q.n}`;
+  $("qText").textContent=q.prompt;
+  $("scoreVal").textContent=Q.score;
+  $("streakVal").textContent=Q.streak;
+  $("streakCap").innerHTML=Q.streak>=3?`<span class="streak-fire">🔥 Streak</span>`:"Streak";
+  $("brief").classList.remove("show");
+  const box=$("answers");box.innerHTML="";
+  const keys=["A","B","C","D"];
+  q.answers.forEach((a,idx)=>{
+    const b=document.createElement("button");b.className="ans";
+    b.innerHTML=`<span class="key">${keys[idx]}</span><span>${a}</span>`;
+    b.addEventListener("click",()=>answer(b,a===q.correct));
+    box.appendChild(b);
+  });
+}
+function answer(btn,ok){
+  const q=Q.qs[Q.i];
+  document.querySelectorAll("#answers .ans").forEach(b=>{
+    b.disabled=true;
+    const txt=b.querySelectorAll("span")[1].textContent;
+    if(txt===q.correct)b.classList.add("correct");
+    else if(b===btn)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  lightStar(Q.i,ok);
+  if(ok){
+    Q.correct++;Q.streak++;Q.best=Math.max(Q.best,Q.streak);
+    Q.score+=100+Math.min(Q.streak-1,4)*25;
+  }else{Q.streak=0;if(!Q.missed.includes(q.e))Q.missed.push(q.e);}
+  $("scoreVal").textContent=Q.score;
+  $("streakVal").textContent=Q.streak;
+  $("streakCap").innerHTML=Q.streak>=3?`<span class="streak-fire">🔥 Streak</span>`:"Streak";
+  $("briefVerdict").textContent=ok?(Q.streak>=3?`Correct — you're on fire! 🔥`:"Correct! ⭐"):"Not quite — study the brief below:";
+  $("briefVerdict").className="brief-verdict "+(ok?"good":"bad");
+  $("briefTermHead").textContent=`★ History Brief: ${q.e.t}`;
+  $("briefGrid").innerHTML=briefHTML(q.e);
+  $("nextBtn").textContent=Q.i===Q.qs.length-1?(Q.review?"See My Results →":"See My Rank →"):"Next Question →";
+  $("brief").classList.add("show");
+  $("nextBtn").focus();
+}
+$("nextBtn").addEventListener("click",()=>{
+  Q.i++;
+  if(Q.i<Q.qs.length)renderQ();else finishQuiz();
+});
+const RANKS=CFG.ranks;
+function finishQuiz(){
+  const pct=Math.round(Q.correct/Q.n*100),m=Q.missed.length;
+  if(Q.review){
+    $("resEyebrow").textContent="Review round";
+    $("resMedal").textContent=m===0?"✅":"🔁";
+    $("resRank").textContent=m===0?"Misses Mastered!":"Getting Closer";
+    $("resLine").textContent=m===0?"You fixed every term you missed. Those facts are yours now!":`You fixed ${Q.correct} of ${Q.n}. Review the brief for the ones below, then try them again.`;
+  }else{
+    const r=RANKS.find(r=>pct>=r[0]);
+    $("resEyebrow").textContent="Your rank";
+    $("resMedal").textContent=r[1];$("resRank").textContent=r[2];$("resLine").textContent=r[3];
+  }
+  $("resCorrect").textContent=`${Q.correct}/${Q.n}`;
+  $("resScore").textContent=Q.score;$("resBest").textContent=Q.best;
+  $("quizMissList").innerHTML=m?`<div class="miss-head">Terms to review</div>`+Q.missed.map(e=>`<div class="miss-item"><b>${e.t}</b> — ${e.what}.</div>`).join(""):"";
+  const rb=$("quizReview");
+  rb.style.display=m?"":"none";
+  rb.textContent=`🔁 Review My Misses (${m})`;
+  $("quizPlay").style.display="none";$("quizDone").style.display="";
+  window.scrollTo({top:0});
+  if(!Q.review&&pct>=70)fireworks(pct===100?5:3);
+  if(Q.review&&m===0)fireworks(3);
+}
+$("quizReview").addEventListener("click",()=>startQuiz(Q.missed.slice()));
+$("quizAgain").addEventListener("click",()=>startQuiz());
+
+/* ============================================================ MATCH */
+let M={sel:null,miss:0,left:0};
+function startMatch(){
+  const six=shuffle(pool().slice()).slice(0,6);
+  M={sel:null,miss:0,left:6};
+  $("matchPill").textContent="Misses: 0";
+  $("matchPlay").style.display="";$("matchDone").style.display="none";
+  const T=$("matchTerms"),C=$("matchClues");T.innerHTML="";C.innerHTML="";
+  shuffle(six.slice()).forEach(e=>{
+    const b=document.createElement("button");b.className="mcard term";b.textContent=e.t;b.dataset.t=e.t;
+    b.addEventListener("click",()=>pickTerm(b));T.appendChild(b);
+  });
+  shuffle(six.slice()).forEach(e=>{
+    const b=document.createElement("button");b.className="mcard clue";b.textContent=e.what+".";b.dataset.t=e.t;
+    b.addEventListener("click",()=>pickClue(b));C.appendChild(b);
+  });
+  screen("match");
+}
+function pickTerm(b){
+  if(b.classList.contains("locked"))return;
+  document.querySelectorAll("#matchTerms .mcard").forEach(x=>x.classList.remove("sel"));
+  b.classList.add("sel");M.sel=b;
+}
+function pickClue(b){
+  if(b.classList.contains("locked")||!M.sel)return;
+  if(b.dataset.t===M.sel.dataset.t){
+    b.classList.add("locked");M.sel.classList.add("locked");M.sel.classList.remove("sel");
+    M.sel=null;M.left--;
+    if(M.left===0)finishMatch();
+  }else{
+    M.miss++;$("matchPill").textContent=`Misses: ${M.miss}`;
+    b.classList.add("no");setTimeout(()=>b.classList.remove("no"),350);
+  }
+}
+function finishMatch(){
+  const mr=CFG.matchRanks;
+  const r=M.miss===0?mr[0]:M.miss<=2?mr[1]:M.miss<=4?mr[2]:mr[3];
+  const stars=r[0],rank=r[1],line=r[2].replace("{n}",M.miss).replace("{es}",M.miss===1?"":"es");
+  if(M.miss===0)fireworks(3);
+  $("mResMedal").textContent=stars;$("mResRank").textContent=rank;$("mResLine").textContent=line;
+  setTimeout(()=>{$("matchPlay").style.display="none";$("matchDone").style.display="";window.scrollTo({top:0});},550);
+}
+$("matchAgain").addEventListener("click",startMatch);
+
+/* ============================================================ RAPID FIRE */
+let R={timer:null,end:0,score:0,correct:0,total:0,streak:0,best:0,cur:null,lock:false,misses:[]};
+function stopRapid(){if(R.timer){clearInterval(R.timer);R.timer=null;}}
+function startRapid(){
+  stopRapid();
+  $("rfIntro").style.display="";$("rfPlay").style.display="none";$("rfDone").style.display="none";
+  $("rfPill").textContent="60s";
+  screen("rapid");
+}
+function beginRapid(){
+  R={timer:null,end:Date.now()+60000,score:0,correct:0,total:0,streak:0,best:0,cur:null,lock:false,misses:[]};
+  $("rfIntro").style.display="none";$("rfPlay").style.display="";$("rfDone").style.display="none";
+  $("rfScore").textContent=0;$("rfCorrect").textContent=0;$("rfStreak").textContent=0;$("rfStreakCap").textContent="Streak";
+  R.timer=setInterval(tickRapid,100);
+  tickRapid();nextClaim();
+}
+function tickRapid(){
+  const left=Math.max(0,R.end-Date.now());
+  $("rfBar").style.width=(left/600)+"%";
+  $("rfBar").classList.toggle("low",left<10000);
+  $("rfPill").textContent=Math.ceil(left/1000)+"s";
+  if(left<=0)finishRapid();
+}
+function makeClaim(){
+  const p=pool();
+  let e;do{e=p[Math.floor(Math.random()*p.length)];}while(p.length>1&&R.cur&&e===R.cur.e);
+  const field=Math.random()<.5?"ws":"what";
+  const label=field==="ws"?(e.c==="p"?"Lived":"When"):(e.c==="p"?"Best known for":"What it was");
+  let truth=Math.random()<.5,value=e[field];
+  if(!truth){
+    const alts=DATA.filter(d=>d!==e&&d.c===e.c&&d[field]!==e[field]);
+    if(alts.length)value=alts[Math.floor(Math.random()*alts.length)][field];else truth=true;
+  }
+  return {e,field,label,value,truth};
+}
+function nextClaim(){
+  if(!R.timer)return;
+  R.cur=makeClaim();R.lock=false;
+  $("rfCard").classList.remove("good","bad");
+  $("rfTerm").textContent=R.cur.e.t;
+  $("rfLabel").textContent=R.cur.label;
+  $("rfValue").textContent=R.cur.value+(R.cur.field==="what"?".":"");
+  $("rfFb").textContent="";$("rfFb").className="rf-fb";
+}
+function rfAnswer(saidTrue){
+  if(!R.timer||R.lock||!R.cur)return;
+  R.lock=true;R.total++;
+  const c=R.cur,ok=saidTrue===c.truth;
+  if(ok){
+    R.correct++;R.streak++;R.best=Math.max(R.best,R.streak);
+    R.score+=100+Math.min(R.streak-1,5)*20;
+    $("rfCard").classList.add("good");
+    $("rfFb").textContent=R.streak>=3?`✓ Correct — ${R.streak} in a row! 🔥`:"✓ Correct!";$("rfFb").className="rf-fb good";
+  }else{
+    R.streak=0;
+    $("rfCard").classList.add("bad");
+    $("rfFb").textContent=c.truth?CFG.rf.wasTrue:`${CFG.rf.wasFalse} Actually: ${c.e[c.field]}`;$("rfFb").className="rf-fb bad";
+    if(!R.misses.some(m=>m.e===c.e&&m.field===c.field))R.misses.push({e:c.e,field:c.field,label:c.label});
+  }
+  $("rfScore").textContent=R.score;$("rfCorrect").textContent=R.correct;$("rfStreak").textContent=R.streak;
+  $("rfStreakCap").textContent=R.streak>=3?"🔥 Streak":"Streak";
+  setTimeout(nextClaim,ok?450:1500);
+}
+const RF_RANKS=CFG.rf.ranks;
+function finishRapid(){
+  stopRapid();
+  const r=RF_RANKS.find(x=>R.correct>=x[0]);
+  $("rfMedal").textContent=r[1];$("rfRank").textContent=r[2];$("rfLine").textContent=r[3];
+  $("rfResCorrect").textContent=R.correct;
+  $("rfResAcc").textContent=R.total?Math.round(R.correct/R.total*100)+"%":"—";
+  $("rfResBest").textContent=R.best;
+  $("rfMissList").innerHTML=R.misses.length?`<div class="miss-head">Facts to review</div>`+R.misses.map(m=>`<div class="miss-item"><b>${m.e.t}</b> — ${m.label}: ${m.e[m.field]}${m.field==="what"?".":""}</div>`).join(""):"";
+  $("rfPlay").style.display="none";$("rfDone").style.display="";
+  $("rfPill").textContent="0s";
+  window.scrollTo({top:0});
+  if(R.correct>=14)fireworks(R.correct>=20?5:3);
+}
+$("rfGo").addEventListener("click",beginRapid);
+$("rfAgain").addEventListener("click",beginRapid);
+$("rfTrue").addEventListener("click",()=>rfAnswer(true));
+$("rfFalse").addEventListener("click",()=>rfAnswer(false));
+document.addEventListener("keydown",ev=>{
+  if(!R.timer)return;
+  const k=ev.key.toLowerCase();
+  if(CFG.rf.keysTrue.includes(k)){ev.preventDefault();rfAnswer(true);}
+  else if(CFG.rf.keysFalse.includes(k)){ev.preventDefault();rfAnswer(false);}
+});
+
+/* ============================================================ STUDY */
+let F={deck:[],i:0};
+function startStudy(){
+  F={deck:shuffle(pool().slice()),i:0};
+  screen("study");renderFlash();
+}
+function renderFlash(){
+  const e=F.deck[F.i];
+  $("flash").classList.remove("flipped");
+  $("flashTerm").textContent=e.t;
+  $("flashBack").innerHTML=briefHTML(e);
+  $("studyPill").textContent=`${F.i+1} / ${F.deck.length} • ${eraName()}`;
+}
+const flip=()=>$("flash").classList.toggle("flipped");
+$("flash").addEventListener("click",flip);
+$("flash").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
+$("fFlip").addEventListener("click",flip);
+$("fNext").addEventListener("click",()=>{F.i=(F.i+1)%F.deck.length;renderFlash();});
+$("fPrev").addEventListener("click",()=>{F.i=(F.i-1+F.deck.length)%F.deck.length;renderFlash();});
+$("fShuffle").addEventListener("click",()=>{F.deck=shuffle(F.deck);F.i=0;renderFlash();});
+
+
+/* ============================================================ MUSIC
+   Fife-and-drum style chiptune of public-domain patriotic melodies,
+   synthesized with the Web Audio API — no audio files needed.
+   Notes are [midiPitch, beats]; pitch 0 = rest. */
+const TUNES=[
+ {name:"Battle Hymn of the Republic",bpm:96,beat:4,notes:[
+   [67,1.5],[65,.5],[64,1.5],[67,.5],[72,.75],[74,.25],[76,1],[72,1],[0,1],
+   [69,1.5],[71,.5],[72,1.5],[72,.5],[71,.75],[69,.25],[67,1],[64,1],[0,1],
+   [67,1.5],[65,.5],[64,1.5],[67,.5],[72,.75],[74,.25],[76,1],[72,1],[0,1],
+   [74,1],[74,1],[72,1],[71,1],[72,2],[0,2]]},
+ {name:"The Star-Spangled Banner",bpm:88,beat:3,notes:[
+   [67,.75],[64,.25],[60,1],[64,1],[67,1],[72,2],
+   [76,.75],[74,.25],[72,1],[64,1],[66,1],[67,2],
+   [67,.5],[67,.5],[76,1.5],[74,.5],[72,1],[71,2],
+   [69,.75],[71,.25],[72,1],[72,1],[67,1],[64,1],[60,1],[0,1]]},
+ {name:"My Country 'Tis of Thee",bpm:92,beat:3,notes:[
+   [60,1],[60,1],[62,1],[59,1.5],[60,.5],[62,1],
+   [64,1],[64,1],[65,1],[64,1.5],[62,.5],[60,1],
+   [62,1],[60,1],[59,1],[60,2.5],[0,.5]]}
+];
+let AC=null,musicOn=false,musicNodes=[],musicTimer=null,tuneIdx=0;
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function playTune(t){
+  const master=AC.createGain();master.gain.value=.07;master.connect(AC.destination);
+  const start=AC.currentTime+.15,spb=60/t.bpm;
+  let at=start,beatCount=0;
+  for(const [m,b] of t.notes){
+    const dur=b*spb;
+    if(m>0){
+      /* fife: triangle lead + soft square an octave below */
+      for(const [type,oct,g] of [["triangle",0,1],["square",-12,.22]]){
+        const o=AC.createOscillator(),ga=AC.createGain();
+        o.type=type;o.frequency.value=mf(m+oct);
+        ga.gain.setValueAtTime(0,at);
+        ga.gain.linearRampToValueAtTime(g,at+.02);
+        ga.gain.setValueAtTime(g,at+dur*.7);
+        ga.gain.linearRampToValueAtTime(0,at+dur*.95);
+        o.connect(ga);ga.connect(master);
+        o.start(at);o.stop(at+dur);
+        musicNodes.push(o);
+      }
+    }
+    /* soft field-drum tap on downbeats */
+    if(Math.abs(beatCount%t.beat)<.01){
+      const buf=AC.createBuffer(1,AC.sampleRate*.06,AC.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);
+      const src=AC.createBufferSource(),fg=AC.createGain(),fl=AC.createBiquadFilter();
+      src.buffer=buf;fl.type="lowpass";fl.frequency.value=380;fg.gain.value=.5;
+      src.connect(fl);fl.connect(fg);fg.connect(master);
+      src.start(at);musicNodes.push(src);
+    }
+    at+=dur;beatCount+=b;
+  }
+  musicNodes.push(master);
+  const total=(at-start)+1.4; /* small breath between tunes */
+  musicTimer=setTimeout(()=>{if(musicOn){tuneIdx=(tuneIdx+1)%TUNES.length;cleanNodes();playTune(TUNES[tuneIdx]);}},total*1000);
+}
+function cleanNodes(){
+  for(const n of musicNodes){try{n.stop&&n.stop(0);}catch(e){}try{n.disconnect();}catch(e){}}
+  musicNodes=[];
+}
+$("musicBtn").addEventListener("click",()=>{
+  musicOn=!musicOn;
+  const b=$("musicBtn");
+  b.classList.toggle("on",musicOn);
+  b.setAttribute("aria-pressed",musicOn);
+  b.title=musicOn?"Mute music":"Play patriotic music";
+  if(musicOn){
+    if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();
+    AC.resume&&AC.resume();
+    playTune(TUNES[tuneIdx]);
+  }else{
+    clearTimeout(musicTimer);cleanNodes();
+  }
+});
+
+/* ============================================================ FIREWORKS */
+const fxC=$("fx"),fx=fxC.getContext("2d");let parts=[],fxRun=false;
+function sizeFx(){fxC.width=innerWidth;fxC.height=innerHeight;}
+addEventListener("resize",sizeFx);sizeFx();
+const FXCOLORS=["#F2C75C","#E4923F","#D9A62E","#F7F0DD","#C94A5A","#7C9BE8"];
+function burst(x,y){
+  for(let i=0;i<42;i++){
+    const a=Math.random()*Math.PI*2,v=2+Math.random()*3.4;
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:60+Math.random()*30,c:FXCOLORS[i%FXCOLORS.length]});
+  }
+}
+function fireworks(n){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  for(let i=0;i<n;i++){
+    setTimeout(()=>burst(fxC.width*(0.2+Math.random()*0.6),fxC.height*(0.15+Math.random()*0.4)),i*380);
+  }
+  if(!fxRun){fxRun=true;tickFx();}
+}
+function tickFx(){
+  fx.clearRect(0,0,fxC.width,fxC.height);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.045;p.life--;
+    fx.globalAlpha=Math.max(p.life/90,0);
+    fx.fillStyle=p.c;fx.beginPath();fx.arc(p.x,p.y,2.4,0,7);fx.fill();});
+  fx.globalAlpha=1;
+  parts=parts.filter(p=>p.life>0);
+  if(parts.length)requestAnimationFrame(tickFx);else fxRun=false;
+}
+</script>
+</body>
+</html>
